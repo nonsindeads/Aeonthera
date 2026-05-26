@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aeonthera – Canon Viewer</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; background: #0f0f13; color: #d4d4dc; min-height: 100vh; }
+    header { padding: 1.5rem 2rem; border-bottom: 1px solid #2a2a35; }
+    header h1 { font-size: 1.25rem; font-weight: 600; letter-spacing: 0.05em; color: #a0a8c0; }
+    header h1 span { color: #6e8cff; }
+    #app { display: grid; grid-template-columns: 220px 1fr; height: calc(100vh - 57px); }
+    nav { border-right: 1px solid #2a2a35; padding: 1rem 0; overflow-y: auto; }
+    nav h2 { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #555570; padding: 0.25rem 1rem 0.5rem; }
+    nav button { display: block; width: 100%; text-align: left; padding: 0.4rem 1rem; font-size: 0.82rem; color: #8888aa; background: none; border: none; cursor: pointer; }
+    nav button:hover, nav button.active { background: #1a1a28; color: #c0c8ff; }
+    main { padding: 1.5rem 2rem; overflow-y: auto; }
+    #status { font-size: 0.8rem; color: #555570; margin-bottom: 1rem; }
+    .entity-grid { display: grid; gap: 0.75rem; }
+    .card { background: #16161f; border: 1px solid #2a2a35; border-radius: 6px; padding: 1rem 1.25rem; }
+    .card-id { font-size: 0.7rem; font-family: monospace; color: #6e8cff; margin-bottom: 0.25rem; }
+    .card-type { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.08em; color: #555570; margin-bottom: 0.5rem; }
+    .card-name { font-size: 1rem; font-weight: 600; color: #d4d4dc; margin-bottom: 0.4rem; }
+    .card-desc { font-size: 0.82rem; color: #8888aa; line-height: 1.5; }
+    .card-rel { margin-top: 0.6rem; font-size: 0.72rem; font-family: monospace; color: #555570; }
+    .card-rel span { color: #6e8cff; }
+    .empty { color: #555570; font-size: 0.85rem; }
+    .error { color: #ff6e6e; font-size: 0.82rem; }
+  </style>
+</head>
+<body>
+  <header><h1>Aeonthera – <span>Canon Viewer</span></h1></header>
+  <div id="app">
+    <nav id="nav"><h2>Files</h2></nav>
+    <main>
+      <div id="status">Loading…</div>
+      <div id="content" class="entity-grid"></div>
+    </main>
+  </div>
+
+  <script>
+    const FILES = [
+      { label: "Universe / World",  path: "../../data/jsonld/universe.world.jsonld" },
+      { label: "Geopolitical Blocs", path: "../../data/jsonld/geopolitics.blocs.jsonld" },
+      { label: "AI Entities",        path: "../../data/jsonld/ai.entities.jsonld" },
+      { label: "Cascade War",        path: "../../data/jsonld/events.cascade-war.jsonld" },
+      { label: "Publishing",         path: "../../data/jsonld/publishing.structure.jsonld" },
+    ];
+
+    const RELATION_KEYS = ["affiliatedWith","triggeredBy","escalatedBy","relativeTo","unknownToAtStart","pointOfNoReturn","governs"];
+
+    const nav = document.getElementById("nav");
+    const content = document.getElementById("content");
+    const status = document.getElementById("status");
+
+    let activeBtn = null;
+
+    async function load(file, btn) {
+      if (activeBtn) activeBtn.classList.remove("active");
+      btn.classList.add("active");
+      activeBtn = btn;
+      status.textContent = `Loading ${file.label}…`;
+      content.innerHTML = "";
+      try {
+        const res = await fetch(file.path);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const doc = await res.json();
+        const graph = doc["@graph"] || [];
+        status.textContent = `${graph.length} entities — ${file.path.split("/").pop()}`;
+        content.innerHTML = graph.map(entity => {
+          const rels = RELATION_KEYS
+            .filter(k => entity[k])
+            .map(k => `<div class="card-rel">${k}: <span>${entity[k]}</span></div>`)
+            .join("");
+          const extra = Object.entries(entity)
+            .filter(([k]) => !["id","type","name","description",...RELATION_KEYS].includes(k))
+            .map(([k,v]) => `<div class="card-rel">${k}: <span>${v}</span></div>`)
+            .join("");
+          return `<div class="card">
+            <div class="card-id">${entity.id || ""}</div>
+            <div class="card-type">${entity.type || ""}</div>
+            <div class="card-name">${entity.name || "(unnamed)"}</div>
+            ${entity.description ? `<div class="card-desc">${entity.description}</div>` : ""}
+            ${rels}${extra}
+          </div>`;
+        }).join("") || `<div class="empty">No entities in this file.</div>`;
+      } catch (e) {
+        status.textContent = "Error loading file.";
+        content.innerHTML = `<div class="error">${e.message}<br><small>Run a local server: <code>npx serve .</code> from the Aeonthera root.</small></div>`;
+      }
+    }
+
+    FILES.forEach(file => {
+      const btn = document.createElement("button");
+      btn.textContent = file.label;
+      btn.onclick = () => load(file, btn);
+      nav.appendChild(btn);
+    });
+
+    // Auto-load first file
+    nav.querySelector("button").click();
+  </script>
+</body>
+</html>

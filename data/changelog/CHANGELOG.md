@@ -1,5 +1,23 @@
 # Aeonthera – Changelog
 
+## [0.2.0] – 2026-05-26
+### Fixed
+- entity.base.schema.json: $id corrected (synthera.io → aeonthera.com), hasName/hasDescription → name/description
+- All AGENTS.md: paths corrected to /home/nonsindeads/projects/
+
+### Changed
+- Validator: replaced hardcoded schemaMap with auto-discovery for *.jsonld files; explicit overrides only for version.json and context.core.jsonld
+- AGENTS.md files consolidated — boilerplate removed, module-specific rules only
+- CHANGELOG.md: ID-schema notes moved to data/docs/id-schema.md
+
+### Added
+- .gitignore (node_modules, package-lock.json, *.log, .DS_Store)
+- data/docs/id-schema.md — canonical ID reference
+- work/arcs/_template.arc.md and work/microarcs/_template.microarc.md
+- viewer/src/index.html — minimal canon browser (static HTML)
+- data/archive/ — for completed task documents
+- Git repository initialized on branch main
+
 ## [0.1.5] – 2026-01-07
 ### Changed
 - AJV validator now uses the 2020-12 build to support draft meta-schemas
@@ -40,37 +58,4 @@
 
 ### Notes
 - No canonical world facts defined.
-- Data model only. Changelog Ende.
-     Weitere infos: Verbindliches ID-Schema (Kanonregel) <namespace>:<type>.<slug>
-Namespace (fix) world
-Typen (kontrolliertes Vokabular – erweiterbar)| Typ        | Bedeutung                |
-| ---------- | ------------------------ |
-| `ai`       | Künstliche Intelligenzen |
-| `state`    | Staaten / Machtblöcke    |
-| `faction`  | Fraktionen               |
-| `event`    | Ereignisse               |
-| `arc`      | Arc / Buch               |
-| `microarc` | Kurzgeschichte           |
-| `location` | Orte                     |
-| `concept`  | Abstrakte Konzepte       |
-| Typ        | Bedeutung                |
-Slug-Regeln (verbindlich)
-
-lowercase
-
-ASCII
-
-[a-z0-9-]+
-
-stabil, niemals umbenennen
-
-keine Version im ID  Beispiel: world:ai.axiom
-world:event.cascade-event
-world:state.eurasian-concord
-Dateiregel
-
-Dateiname = ID
-
-Punkt wird durch . ersetzt, Namespace durch Ordner  Beispiel: data/jsonld/entities/ai/axiom.jsonld
-→ id: "world:ai.axiom"
-JSON Schema – technisches Minimalgerüst, data/jsonld/schema/entity.base.schema.json
+- Data model only.
