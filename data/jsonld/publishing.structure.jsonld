@@ -1,0 +1,28 @@
+{
+  "@context": "context.core.jsonld",
+  "meta": {
+    "version": "1.0.0",
+    "date": "2026-01-07",
+    "changeReason": "Initial canon seed: publishing taxonomy (classes only)."
+  },
+  "@graph": [
+    {
+      "id": "aeon:publishingclass.microarc",
+      "type": "PublishingClass",
+      "name": "MicroArc",
+      "description": "Short stories."
+    },
+    {
+      "id": "aeon:publishingclass.arc",
+      "type": "PublishingClass",
+      "name": "Arc",
+      "description": "Books (main story arcs)."
+    },
+    {
+      "id": "aeon:publishingclass.arccollection",
+      "type": "PublishingClass",
+      "name": "ArcCollection",
+      "description": "Collected volumes / omnibuses."
+    }
+  ]
+}

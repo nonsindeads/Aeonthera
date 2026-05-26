@@ -1,0 +1,30 @@
+{
+  "@context": "context.core.jsonld",
+  "meta": {
+    "version": "1.0.0",
+    "date": "2026-01-07",
+    "changeReason": "Initial canon seed: geopolitical blocs."
+  },
+  "@graph": [
+    {
+      "id": "aeon:bloc.usa",
+      "type": "SovereignState",
+      "name": "United States of America",
+      "abbreviation": "USA",
+      "description": "Continuing national state; early leader in predictive stabilization and optimization via sovereign AI."
+    },
+    {
+      "id": "aeon:bloc.new-china",
+      "type": "PoliticalBloc",
+      "name": "New China",
+      "description": "A geopolitical consolidation centered on China; long-term order and expansion driven by sovereign AI."
+    },
+    {
+      "id": "aeon:bloc.ec",
+      "type": "PoliticalBloc",
+      "name": "Eurasian Concord",
+      "abbreviation": "EC",
+      "description": "Authoritarian Eurasian bloc (Russia, North/South Korea, parts of the Middle East)."
+    }
+  ]
+}

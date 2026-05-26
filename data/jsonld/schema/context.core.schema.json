@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aeonthera.com/schema/context.core.json",
+  "title": "Aeonthera Core Context",
+  "type": "object",
+  "required": ["@context"],
+  "properties": {
+    "@context": {
+      "type": "object",
+      "required": [
+        "aeon",
+        "id",
+        "type",
+        "name",
+        "description",
+        "Entity",
+        "Universe",
+        "World",
+        "RealityLayer",
+        "PoliticalBloc",
+        "SovereignState",
+        "ArtificialIntelligence",
+        "Protocol",
+        "Event",
+        "TimelineMarker",
+        "PublishingClass",
+        "abbreviation",
+        "governs",
+        "affiliatedWith",
+        "unknownToAtStart",
+        "triggeredBy",
+        "escalatedBy",
+        "pointOfNoReturn",
+        "relativeTo",
+        "timeOffsetYearsMin",
+        "timeOffsetYearsMax",
+        "hasSystemName",
+        "hasOperationName",
+        "meta",
+        "version",
+        "date",
+        "changeReason"
+      ],
+      "properties": {
+        "aeon": {
+          "type": "string"
+        },
+        "id": {
+          "const": "@id"
+        },
+        "type": {
+          "const": "@type"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "Entity": {
+          "type": "string"
+        },
+        "Universe": {
+          "type": "string"
+        },
+        "World": {
+          "type": "string"
+        },
+        "RealityLayer": {
+          "type": "string"
+        },
+        "PoliticalBloc": {
+          "type": "string"
+        },
+        "SovereignState": {
+          "type": "string"
+        },
+        "ArtificialIntelligence": {
+          "type": "string"
+        },
+        "Protocol": {
+          "type": "string"
+        },
+        "Event": {
+          "type": "string"
+        },
+        "TimelineMarker": {
+          "type": "string"
+        },
+        "PublishingClass": {
+          "type": "string"
+        },
+        "abbreviation": {
+          "type": "string"
+        },
+        "governs": {
+          "type": "object",
+          "required": ["@id", "@type"],
+          "properties": {
+            "@id": {
+              "type": "string"
+            },
+            "@type": {
+              "const": "@id"
+            }
+          },
+          "additionalProperties": false
+        },
+        "affiliatedWith": {
+          "type": "object",
+          "required": ["@id", "@type"],
+          "properties": {
+            "@id": {
+              "type": "string"
+            },
+            "@type": {
+              "const": "@id"
+            }
+          },
+          "additionalProperties": false
+        },
+        "unknownToAtStart": {
+          "type": "object",
+          "required": ["@id", "@type"],
+          "properties": {
+            "@id": {
+              "type": "string"
+            },
+            "@type": {
+              "const": "@id"
+            }
+          },
+          "additionalProperties": false
+        },
+        "triggeredBy": {
+          "type": "object",
+          "required": ["@id", "@type"],
+          "properties": {
+            "@id": {
+              "type": "string"
+            },
+            "@type": {
+              "const": "@id"
+            }
+          },
+          "additionalProperties": false
+        },
+        "escalatedBy": {
+          "type": "object",
+          "required": ["@id", "@type"],
+          "properties": {
+            "@id": {
+              "type": "string"
+            },
+            "@type": {
+              "const": "@id"
+            }
+          },
+          "additionalProperties": false
+        },
+        "pointOfNoReturn": {
+          "type": "object",
+          "required": ["@id", "@type"],
+          "properties": {
+            "@id": {
+              "type": "string"
+            },
+            "@type": {
+              "const": "@id"
+            }
+          },
+          "additionalProperties": false
+        },
+        "relativeTo": {
+          "type": "object",
+          "required": ["@id", "@type"],
+          "properties": {
+            "@id": {
+              "type": "string"
+            },
+            "@type": {
+              "const": "@id"
+            }
+          },
+          "additionalProperties": false
+        },
+        "timeOffsetYearsMin": {
+          "type": "string"
+        },
+        "timeOffsetYearsMax": {
+          "type": "string"
+        },
+        "hasSystemName": {
+          "type": "string"
+        },
+        "hasOperationName": {
+          "type": "string"
+        },
+        "meta": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "changeReason": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

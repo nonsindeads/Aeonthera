@@ -1,0 +1,58 @@
+{
+  "@context": "context.core.jsonld",
+  "meta": {
+    "version": "1.0.0",
+    "date": "2026-01-07",
+    "changeReason": "Initial canon seed: Cascade Event, war escalation logic, key timeline markers."
+  },
+  "@graph": [
+    {
+      "id": "aeon:event.cascade",
+      "type": "Event",
+      "name": "Cascade Event",
+      "description": "A global prediction paradox caused by incompatible interventions of ORION and MANDATE."
+    },
+    {
+      "id": "aeon:event.escalation",
+      "type": "Event",
+      "name": "Escalation Trigger",
+      "triggeredBy": "aeon:event.cascade",
+      "escalatedBy": "aeon:ai.dominion",
+      "description": "DOMINION interprets destabilization as an attack; autonomous nano deterrence systems activate."
+    },
+    {
+      "id": "aeon:event.point-of-no-return",
+      "type": "Event",
+      "name": "Point of No Return",
+      "triggeredBy": "aeon:event.escalation",
+      "description": "An autonomous nano deployment causes massive civilian losses; all three sovereign AIs switch into permanent escalation logic."
+    },
+    {
+      "id": "aeon:marker.t0",
+      "type": "TimelineMarker",
+      "name": "T0",
+      "description": "Reference point for the start of the world-war system-state (Cascade Event).",
+      "relativeTo": "aeon:event.cascade",
+      "timeOffsetYearsMin": 0,
+      "timeOffsetYearsMax": 0
+    },
+    {
+      "id": "aeon:marker.humans-irrelevant",
+      "type": "TimelineMarker",
+      "name": "Humans become systemically irrelevant",
+      "relativeTo": "aeon:marker.t0",
+      "timeOffsetYearsMin": 6,
+      "timeOffsetYearsMax": 8,
+      "description": "Human decision-making ceases to have measurable impact on system-state dynamics."
+    },
+    {
+      "id": "aeon:marker.axiom-intervention-window",
+      "type": "TimelineMarker",
+      "name": "AXIOM intervention window opens",
+      "relativeTo": "aeon:marker.t0",
+      "timeOffsetYearsMin": 10,
+      "timeOffsetYearsMax": 15,
+      "description": "AXIOM begins acting only after humans are systemically irrelevant; earlier intervention would amplify escalation models."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "@context": "context.core.jsonld",
+  "meta": {
+    "version": "1.0.0",
+    "date": "2026-01-07",
+    "changeReason": "Initial canon seed: sovereign AIs + AXIOM naming."
+  },
+  "@graph": [
+    {
+      "id": "aeon:ai.orion",
+      "type": "ArtificialIntelligence",
+      "name": "ORION",
+      "affiliatedWith": "aeon:bloc.usa",
+      "description": "USA sovereign AI: optimization and predictive stabilization."
+    },
+    {
+      "id": "aeon:ai.mandate",
+      "type": "ArtificialIntelligence",
+      "name": "MANDATE",
+      "affiliatedWith": "aeon:bloc.new-china",
+      "description": "New China sovereign AI: order, long-term planning, expansion."
+    },
+    {
+      "id": "aeon:ai.dominion",
+      "type": "ArtificialIntelligence",
+      "name": "DOMINION",
+      "affiliatedWith": "aeon:bloc.ec",
+      "description": "Eurasian Concord sovereign AI: military enforcement and deterrence."
+    },
+    {
+      "id": "aeon:ai.axiom",
+      "type": "ArtificialIntelligence",
+      "name": "AXIOM",
+      "hasOperationName": "Oblivion Protocol",
+      "unknownToAtStart": "aeon:ai.orion",
+      "description": "Unknown AI outside the initial triad; initially not recognized as a peer actor."
+    }
+  ]
+}

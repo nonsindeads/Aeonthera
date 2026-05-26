@@ -1,0 +1,43 @@
+{
+  "@context": {
+    "aeon": "https://aeonthera.com/id/",
+    "id": "@id",
+    "type": "@type",
+
+    "name": "https://schema.org/name",
+    "description": "https://schema.org/description",
+
+    "Entity": "aeon:Entity",
+    "Universe": "aeon:Universe",
+    "World": "aeon:World",
+    "RealityLayer": "aeon:RealityLayer",
+    "PoliticalBloc": "aeon:PoliticalBloc",
+    "SovereignState": "aeon:SovereignState",
+    "ArtificialIntelligence": "aeon:ArtificialIntelligence",
+    "Protocol": "aeon:Protocol",
+    "Event": "aeon:Event",
+    "TimelineMarker": "aeon:TimelineMarker",
+    "PublishingClass": "aeon:PublishingClass",
+
+    "abbreviation": "aeon:abbreviation",
+    "governs": { "@id": "aeon:governs", "@type": "@id" },
+    "affiliatedWith": { "@id": "aeon:affiliatedWith", "@type": "@id" },
+    "unknownToAtStart": { "@id": "aeon:unknownToAtStart", "@type": "@id" },
+
+    "triggeredBy": { "@id": "aeon:triggeredBy", "@type": "@id" },
+    "escalatedBy": { "@id": "aeon:escalatedBy", "@type": "@id" },
+    "pointOfNoReturn": { "@id": "aeon:pointOfNoReturn", "@type": "@id" },
+
+    "relativeTo": { "@id": "aeon:relativeTo", "@type": "@id" },
+    "timeOffsetYearsMin": "aeon:timeOffsetYearsMin",
+    "timeOffsetYearsMax": "aeon:timeOffsetYearsMax",
+
+    "hasSystemName": "aeon:hasSystemName",
+    "hasOperationName": "aeon:hasOperationName",
+
+    "meta": "aeon:meta",
+    "version": "aeon:version",
+    "date": "aeon:date",
+    "changeReason": "aeon:changeReason"
+  }
+}

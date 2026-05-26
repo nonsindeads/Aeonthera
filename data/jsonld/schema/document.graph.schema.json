@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aeonthera.com/schema/document.graph.json",
+  "title": "Aeonthera Graph Document",
+  "type": "object",
+  "required": ["@context", "meta", "@graph"],
+  "properties": {
+    "@context": {
+      "type": "string"
+    },
+    "meta": {
+      "type": "object",
+      "required": ["version", "date", "changeReason"],
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "changeReason": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "@graph": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "name"],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "abbreviation": {
+            "type": "string"
+          },
+          "governs": {
+            "type": "string"
+          },
+          "affiliatedWith": {
+            "type": "string"
+          },
+          "unknownToAtStart": {
+            "type": "string"
+          },
+          "triggeredBy": {
+            "type": "string"
+          },
+          "escalatedBy": {
+            "type": "string"
+          },
+          "pointOfNoReturn": {
+            "type": "string"
+          },
+          "relativeTo": {
+            "type": "string"
+          },
+          "timeOffsetYearsMin": {
+            "type": "number"
+          },
+          "timeOffsetYearsMax": {
+            "type": "number"
+          },
+          "hasSystemName": {
+            "type": "string"
+          },
+          "hasOperationName": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

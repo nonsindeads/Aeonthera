@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://synthera.io/schema/meta.version.json",
+  "title": "Aeonthera Version Metadata",
+  "type": "object",
+  "required": ["project", "canonical", "version", "status", "lastUpdated", "notes"],
+  "properties": {
+    "project": {
+      "type": "string"
+    },
+    "canonical": {
+      "type": "boolean"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "status": {
+      "type": "string"
+    },
+    "lastUpdated": {
+      "type": "string",
+      "format": "date"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

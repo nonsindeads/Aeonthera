@@ -1,0 +1,22 @@
+{
+  "@context": "context.core.jsonld",
+  "meta": {
+    "version": "1.0.0",
+    "date": "2026-01-07",
+    "changeReason": "Initial canon seed: Universe + reference world."
+  },
+  "@graph": [
+    {
+      "id": "aeon:universe.aeonthera",
+      "type": "Universe",
+      "name": "Aeonthera",
+      "description": "Meta-universe containing historical baseline reality, Sythera Prime, and all derived/virtual layers."
+    },
+    {
+      "id": "aeon:world.sythera-prime",
+      "type": "World",
+      "name": "Sythera Prime",
+      "description": "Reference reality used as baseline. Intentionally ambiguous: may be physical, simulated, or hybrid."
+    }
+  ]
+}

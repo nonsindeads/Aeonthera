@@ -1,0 +1,8 @@
+{
+  "project": "Aeonthera",
+  "canonical": true,
+  "version": "0.1.5",
+  "status": "bootstrap",
+  "lastUpdated": "2026-01-07",
+  "notes": "Switched AJV validator to the 2020-12 build to resolve draft meta-schema loading."
+}
