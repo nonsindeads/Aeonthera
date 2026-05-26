@@ -1,0 +1,13 @@
+{
+  "name": "aeonthera-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Reader / wiki / companion site for the Aeonthera canon",
+  "scripts": {
+    "build": "node build/build.mjs",
+    "serve": "python3 -m http.server 8080 --directory site",
+    "dev": "node build/build.mjs && python3 -m http.server 8080 --directory site"
+  },
+  "license": "UNLICENSED"
+}
