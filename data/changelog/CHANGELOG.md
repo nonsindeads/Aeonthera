@@ -1,5 +1,13 @@
 # Aeonthera – Changelog
 
+## [0.5.0] – 2026-05-26
+### Added
+- context + schemas: Location type; controlledBy, controlStatus, coordinatesLat/Lng, mapColor, partOf, includes properties
+- world.regions.jsonld: 15 Weltregionen mit Bloc-Zuordnung, Kontrollstatus, Koordinaten, Beschreibungen
+- DACH-Grauzone: Deutschland/Österreich/Schweiz als ungoverned buffer zone (alle drei AIs überwachen, keiner kontrolliert)
+- events.cascade-war.jsonld: T-pre-cascade marker, bloc-consolidation event, grauzone-formation event, bloc-consolidation-complete marker
+- web/map/index.html: Interaktiver Weltkarten-Stub (equirektangulare Projektion, Klick-Detail, Timeline-Umschalter)
+
 ## [0.4.0] – 2026-05-26
 ### Added
 - context.core.jsonld + schemas: `firstRevealedIn` property (chapter-gate für Reader-Website)

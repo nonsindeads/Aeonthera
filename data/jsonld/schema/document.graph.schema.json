@@ -87,7 +87,14 @@
           },
           "firstRevealedIn": {
             "type": "string"
-          }
+          },
+          "controlledBy": { "type": "string" },
+          "controlStatus": { "type": "string" },
+          "coordinatesLat": { "type": "number" },
+          "coordinatesLng": { "type": "number" },
+          "mapColor": { "type": "string" },
+          "partOf": { "type": "string" },
+          "includes": { "type": "string" }
         },
         "additionalProperties": false
       }

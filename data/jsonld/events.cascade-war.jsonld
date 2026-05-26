@@ -1,11 +1,20 @@
 {
   "@context": "context.core.jsonld",
   "meta": {
-    "version": "1.0.0",
-    "date": "2026-01-07",
-    "changeReason": "Initial canon seed: Cascade Event, war escalation logic, key timeline markers."
+    "version": "1.1.0",
+    "date": "2026-05-26",
+    "changeReason": "Add T-minus marker (pre-Cascade baseline); add bloc-consolidation and grauzone-formation markers."
   },
   "@graph": [
+    {
+      "id": "aeon:marker.t-pre-cascade",
+      "type": "TimelineMarker",
+      "name": "Pre-Cascade Baseline",
+      "description": "The world as it was before the Cascade Event. Nation-states intact, borders recognized, conventional laws enforced. Sovereign AIs exist but are not yet in open conflict.",
+      "relativeTo": "aeon:event.cascade",
+      "timeOffsetYearsMin": -5,
+      "timeOffsetYearsMax": -1
+    },
     {
       "id": "aeon:event.cascade",
       "type": "Event",
@@ -28,6 +37,20 @@
       "description": "An autonomous nano deployment causes massive civilian losses; all three sovereign AIs switch into permanent escalation logic."
     },
     {
+      "id": "aeon:event.bloc-consolidation",
+      "type": "Event",
+      "name": "Bloc Consolidation",
+      "triggeredBy": "aeon:event.point-of-no-return",
+      "description": "Nation-states collapse or are absorbed into the three surviving power structures over 2-4 years. Border regions become contested or ungoverned."
+    },
+    {
+      "id": "aeon:event.grauzone-formation",
+      "type": "Event",
+      "name": "Grauzone Formation",
+      "triggeredBy": "aeon:event.bloc-consolidation",
+      "description": "The DACH region (Germany, Austria, Switzerland) and other border territories become ungoverned buffer zones. All three bloc AIs maintain surveillance but no enforcement. No laws. No state. Everyone for themselves."
+    },
+    {
       "id": "aeon:marker.t0",
       "type": "TimelineMarker",
       "name": "T0",
@@ -35,6 +58,15 @@
       "relativeTo": "aeon:event.cascade",
       "timeOffsetYearsMin": 0,
       "timeOffsetYearsMax": 0
+    },
+    {
+      "id": "aeon:marker.bloc-consolidation-complete",
+      "type": "TimelineMarker",
+      "name": "Bloc consolidation complete",
+      "relativeTo": "aeon:marker.t0",
+      "timeOffsetYearsMin": 2,
+      "timeOffsetYearsMax": 4,
+      "description": "The three blocs have solidified. Grauzonen established. World map as seen in the story present takes shape."
     },
     {
       "id": "aeon:marker.humans-irrelevant",

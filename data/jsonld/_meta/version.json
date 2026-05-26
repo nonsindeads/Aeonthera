@@ -1,8 +1,8 @@
 {
   "project": "Aeonthera",
   "canonical": true,
-  "version": "0.4.0",
+  "version": "0.5.0",
   "status": "bootstrap",
   "lastUpdated": "2026-05-26",
-  "notes": "firstRevealedIn added; LitRPG character-state progression schema; David initial state."
+  "notes": "World regions established. DACH Grauzone canonized. Location type + map properties in schema. Timeline extended with pre-cascade and consolidation markers."
 }

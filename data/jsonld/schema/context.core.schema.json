@@ -36,6 +36,7 @@
         "timeOffsetYearsMax",
         "hasSystemName",
         "hasOperationName",
+        "Location",
         "Character",
         "designation",
         "chosenBy",
@@ -206,6 +207,32 @@
         "firstRevealedIn": {
           "type": "string"
         },
+        "Location": {
+          "type": "string"
+        },
+        "controlledBy": {
+          "type": "object",
+          "required": ["@id", "@type"],
+          "properties": {
+            "@id": { "type": "string" },
+            "@type": { "const": "@id" }
+          },
+          "additionalProperties": false
+        },
+        "controlStatus": { "type": "string" },
+        "coordinatesLat": { "type": "string" },
+        "coordinatesLng": { "type": "string" },
+        "mapColor": { "type": "string" },
+        "partOf": {
+          "type": "object",
+          "required": ["@id", "@type"],
+          "properties": {
+            "@id": { "type": "string" },
+            "@type": { "const": "@id" }
+          },
+          "additionalProperties": false
+        },
+        "includes": { "type": "string" },
         "designation": {
           "type": "string"
         },

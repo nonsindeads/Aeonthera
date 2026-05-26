@@ -35,10 +35,18 @@
     "hasSystemName": "aeon:hasSystemName",
     "hasOperationName": "aeon:hasOperationName",
 
+    "Location": "aeon:Location",
     "Character": "aeon:Character",
     "designation": "aeon:designation",
     "chosenBy": { "@id": "aeon:chosenBy", "@type": "@id" },
     "firstRevealedIn": "aeon:firstRevealedIn",
+    "controlledBy": { "@id": "aeon:controlledBy", "@type": "@id" },
+    "controlStatus": "aeon:controlStatus",
+    "coordinatesLat": "aeon:coordinatesLat",
+    "coordinatesLng": "aeon:coordinatesLng",
+    "mapColor": "aeon:mapColor",
+    "partOf": { "@id": "aeon:partOf", "@type": "@id" },
+    "includes": "aeon:includes",
 
     "meta": "aeon:meta",
     "version": "aeon:version",

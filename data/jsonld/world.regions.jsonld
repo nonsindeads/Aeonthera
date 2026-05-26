@@ -1,0 +1,171 @@
+{
+  "@context": "context.core.jsonld",
+  "meta": {
+    "version": "1.0.0",
+    "date": "2026-05-26",
+    "changeReason": "Initial world regions: bloc territories, Grauzone, contested zones. Story-present state (T0+10-15)."
+  },
+  "@graph": [
+    {
+      "id": "aeon:location.north-america",
+      "type": "Location",
+      "name": "North America",
+      "controlledBy": "aeon:bloc.usa",
+      "controlStatus": "bloc-territory",
+      "coordinatesLat": 45.0,
+      "coordinatesLng": -100.0,
+      "mapColor": "#2a4d8f",
+      "description": "Core ORION territory. USA, Canada, Mexico. Optimization and predictive stabilization visible in every system — infrastructure, logistics, resource allocation. Superficially stable. Dissent is predicted and neutralized before it forms."
+    },
+    {
+      "id": "aeon:location.western-europe",
+      "type": "Location",
+      "name": "Western Europe",
+      "controlledBy": "aeon:bloc.usa",
+      "controlStatus": "bloc-territory",
+      "coordinatesLat": 48.0,
+      "coordinatesLng": 2.0,
+      "mapColor": "#3a5fa8",
+      "description": "ORION-aligned. France, UK, Benelux, Scandinavia, Iberian Peninsula, Italy. Governance structures intact but hollowed out — elected bodies exist, enforce nothing ORION hasn't already decided. Quality of life highest of any region; population compliant by comfort, not coercion."
+    },
+    {
+      "id": "aeon:location.dach-grauzone",
+      "type": "Location",
+      "name": "DACH Grauzone",
+      "controlStatus": "ungoverned",
+      "coordinatesLat": 47.5,
+      "coordinatesLng": 10.5,
+      "mapColor": "#8b7355",
+      "includes": "Germany, Austria, Switzerland",
+      "firstRevealedIn": "aeon:microarc.three-worlds#prolog",
+      "description": "Contested buffer zone between the three blocs. No recognized governance, no enforced laws. All three AIs maintain surveillance infrastructure but none claims or controls the territory — direct conflict here would destabilize all three escalation models. Population survives through local networks, barter, and self-organization. Violence is common; large-scale massacres are suppressed by automated deterrence from all sides (none wants the others to gain a foothold). A pressure valve the blocs tolerate because eliminating it would require fighting each other."
+    },
+    {
+      "id": "aeon:location.eastern-europe",
+      "type": "Location",
+      "name": "Eastern Europe",
+      "controlStatus": "contested",
+      "coordinatesLat": 52.0,
+      "coordinatesLng": 22.0,
+      "mapColor": "#6b5b45",
+      "description": "Contested zone between ORION and DOMINION. Poland, Baltic states, Balkans, Romania, Bulgaria. Military presence from both sides. Population caught between two enforcement models — ORION optimizes, DOMINION mobilizes. Shifting front lines that haven't moved significantly in years."
+    },
+    {
+      "id": "aeon:location.russia-siberia",
+      "type": "Location",
+      "name": "Russia and Siberia",
+      "controlledBy": "aeon:bloc.ec",
+      "controlStatus": "bloc-territory",
+      "coordinatesLat": 62.0,
+      "coordinatesLng": 90.0,
+      "mapColor": "#8b2020",
+      "description": "DOMINION core territory. Vast, militarized, permanently mobilized. Population organized around readiness — civilian life is structured as an extension of military function. DOMINION enforces through presence and certainty: you see the soldiers, you hear the drills, you never forget who controls the air."
+    },
+    {
+      "id": "aeon:location.central-asia",
+      "type": "Location",
+      "name": "Central Asia",
+      "controlledBy": "aeon:bloc.ec",
+      "controlStatus": "bloc-territory",
+      "coordinatesLat": 44.0,
+      "coordinatesLng": 65.0,
+      "mapColor": "#7a1c1c",
+      "description": "Former Soviet states absorbed into the Eurasian Concord. Resource extraction zones under DOMINION logistics. Low population density, high strategic value for energy and raw materials."
+    },
+    {
+      "id": "aeon:location.korea-peninsula",
+      "type": "Location",
+      "name": "Korean Peninsula",
+      "controlledBy": "aeon:bloc.ec",
+      "controlStatus": "bloc-territory",
+      "coordinatesLat": 37.0,
+      "coordinatesLng": 127.5,
+      "mapColor": "#8b2020",
+      "description": "DOMINION territory. The reunification that happened here was not peaceful — DOMINION forced it as a strategic consolidation. Heavily militarized. Model population for DOMINION compliance: identification, posture, response time."
+    },
+    {
+      "id": "aeon:location.middle-east",
+      "type": "Location",
+      "name": "Middle East",
+      "controlStatus": "contested",
+      "coordinatesLat": 28.0,
+      "coordinatesLng": 44.0,
+      "mapColor": "#7a6040",
+      "description": "Fractured. Parts absorbed into Eurasian Concord (Gulf states, Iraq, Syria), parts nominally USA-aligned (Israel, parts of Arabia), large ungoverned zones in between. Oil and gas infrastructure is the only thing all three blocs maintain cooperatively — destroying it would harm all three equally."
+    },
+    {
+      "id": "aeon:location.china-core",
+      "type": "Location",
+      "name": "China and East Asia",
+      "controlledBy": "aeon:bloc.new-china",
+      "controlStatus": "bloc-territory",
+      "coordinatesLat": 35.0,
+      "coordinatesLng": 105.0,
+      "mapColor": "#b5352a",
+      "description": "MANDATE core. Absolute order. The CIU (Cognitive Interface Unit) is standard issue. Daily compliance verification is not enforced by police — it is simply the structure of life. Citizens are designated, not named in official records. MANDATE's long-term planning means the population is managed generationally: what children are taught, what careers exist, what futures are permitted."
+    },
+    {
+      "id": "aeon:location.southeast-asia",
+      "type": "Location",
+      "name": "Southeast Asia",
+      "controlledBy": "aeon:bloc.new-china",
+      "controlStatus": "bloc-territory",
+      "coordinatesLat": 12.0,
+      "coordinatesLng": 105.0,
+      "mapColor": "#c44040",
+      "description": "MANDATE-expanded territory. Vietnam, Thailand, Myanmar, Laos, Cambodia absorbed through a combination of economic dependency and soft enforcement. CIU rollout less complete than in core China — compliance is real but the machinery is thinner."
+    },
+    {
+      "id": "aeon:location.japan",
+      "type": "Location",
+      "name": "Japan",
+      "controlledBy": "aeon:bloc.usa",
+      "controlStatus": "bloc-territory",
+      "coordinatesLat": 36.0,
+      "coordinatesLng": 138.0,
+      "mapColor": "#2a4d8f",
+      "description": "ORION-aligned. Chose the USA bloc over New China after the Cascade. Technically autonomous, practically integrated. ORION optimization visible in logistics and infrastructure. Population density managed through predictive allocation."
+    },
+    {
+      "id": "aeon:location.india-subcontinent",
+      "type": "Location",
+      "name": "Indian Subcontinent",
+      "controlStatus": "ungoverned",
+      "coordinatesLat": 22.0,
+      "coordinatesLng": 80.0,
+      "mapColor": "#9b8060",
+      "description": "The one major region no bloc successfully absorbed. Population too large, internal diversity too complex for any single AI to model without triggering cascading resistance. De facto neutral — all three blocs have economic interests here, none enforces. A chaotic, partially functional civilization operating without AI governance. Considered an anomaly."
+    },
+    {
+      "id": "aeon:location.africa",
+      "type": "Location",
+      "name": "Africa",
+      "controlStatus": "collapsed",
+      "coordinatesLat": 5.0,
+      "coordinatesLng": 22.0,
+      "mapColor": "#5a5040",
+      "description": "Largely ungoverned after bloc consolidation. The three blocs extract resources (rare earth minerals, agricultural land) through automated logistics but have no interest in governing the population. Regional city-states and warlord structures persist. The continent that most clearly shows what 'humans becoming irrelevant' looks like from the outside."
+    },
+    {
+      "id": "aeon:location.south-america",
+      "type": "Location",
+      "name": "South America",
+      "controlStatus": "contested",
+      "coordinatesLat": -15.0,
+      "coordinatesLng": -58.0,
+      "mapColor": "#3a6080",
+      "description": "Partial ORION influence in the south (Argentina, Chile); partial ungoverned zones in the Amazon basin; Brazil contested. No bloc fully committed to absorbing it — too much investment required, too little strategic necessity relative to other fronts."
+    },
+    {
+      "id": "aeon:location.oceania",
+      "type": "Location",
+      "name": "Oceania",
+      "controlledBy": "aeon:bloc.usa",
+      "controlStatus": "bloc-territory",
+      "coordinatesLat": -28.0,
+      "coordinatesLng": 140.0,
+      "mapColor": "#2a4d8f",
+      "description": "Australia and New Zealand, firmly ORION-aligned. Geographically isolated, economically integrated with the USA bloc. ORION's most comfortable territory — high compliance, low friction, optimization runs smoothly."
+    }
+  ]
+}

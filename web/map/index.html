@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aeonthera — World Map</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0e0e12;
+      color: #c8bfa8;
+      font-family: 'Courier New', monospace;
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid #2a2a35;
+      display: flex;
+      align-items: baseline;
+      gap: 1.5rem;
+    }
+
+    header h1 { font-size: 1.1rem; letter-spacing: 0.2em; color: #e8dfc8; }
+    header span { font-size: 0.75rem; color: #666; }
+
+    .timeline-nav {
+      display: flex;
+      gap: 0.5rem;
+      padding: 1rem 2rem;
+      border-bottom: 1px solid #1a1a22;
+    }
+
+    .timeline-btn {
+      background: none;
+      border: 1px solid #333;
+      color: #888;
+      padding: 0.4rem 1rem;
+      font-family: inherit;
+      font-size: 0.75rem;
+      cursor: pointer;
+      letter-spacing: 0.1em;
+      transition: all 0.15s;
+    }
+
+    .timeline-btn:hover { border-color: #666; color: #bbb; }
+    .timeline-btn.active { border-color: #8b7355; color: #c8a870; background: #1a1510; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      height: calc(100vh - 110px);
+    }
+
+    /* MAP AREA */
+    .map-area {
+      position: relative;
+      overflow: hidden;
+      background: #080810;
+    }
+
+    #world-svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .region-dot {
+      cursor: pointer;
+      transition: r 0.15s;
+    }
+
+    .region-dot:hover { opacity: 0.85; }
+
+    .region-label {
+      font-size: 10px;
+      fill: rgba(200, 191, 168, 0.6);
+      pointer-events: none;
+      font-family: 'Courier New', monospace;
+    }
+
+    /* LEGEND */
+    .legend {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.65rem;
+      color: #888;
+      letter-spacing: 0.08em;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      border-left: 1px solid #1a1a22;
+      overflow-y: auto;
+      padding: 1.5rem;
+    }
+
+    .sidebar h2 {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: #555;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+    }
+
+    .region-card {
+      display: none;
+      margin-bottom: 1.5rem;
+    }
+
+    .region-card.visible { display: block; }
+
+    .region-card h3 {
+      font-size: 0.85rem;
+      color: #e8dfc8;
+      margin-bottom: 0.3rem;
+    }
+
+    .status-badge {
+      display: inline-block;
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      padding: 0.15rem 0.5rem;
+      border-radius: 2px;
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+    }
+
+    .status-bloc-territory { background: #1a2535; color: #6890c8; border: 1px solid #2a4060; }
+    .status-ungoverned     { background: #251f14; color: #c8a060; border: 1px solid #4a3820; }
+    .status-contested      { background: #201818; color: #c07060; border: 1px solid #402828; }
+    .status-collapsed      { background: #181818; color: #666; border: 1px solid #333; }
+
+    .region-card p {
+      font-size: 0.75rem;
+      line-height: 1.6;
+      color: #a09888;
+    }
+
+    .controlled-by {
+      font-size: 0.65rem;
+      color: #666;
+      margin-bottom: 0.5rem;
+    }
+
+    .default-hint {
+      font-size: 0.75rem;
+      color: #444;
+      line-height: 1.6;
+      margin-top: 2rem;
+    }
+
+    #region-list {
+      margin-top: 2rem;
+      border-top: 1px solid #1a1a22;
+      padding-top: 1rem;
+    }
+
+    #region-list h2 { margin-bottom: 1rem; }
+
+    .region-list-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.4rem 0;
+      cursor: pointer;
+      border-bottom: 1px solid #111;
+      font-size: 0.75rem;
+      color: #888;
+      transition: color 0.1s;
+    }
+
+    .region-list-item:hover { color: #c8bfa8; }
+    .region-list-item .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>AEONTHERA — WORLD STATE</h1>
+  <span>canon v0.4.0 · data/jsonld/world.regions.jsonld</span>
+</header>
+
+<div class="timeline-nav">
+  <button class="timeline-btn" data-era="pre">T-X  PRE-CASCADE</button>
+  <button class="timeline-btn" data-era="t0">T0   CASCADE EVENT</button>
+  <button class="timeline-btn active" data-era="present">T+10-15  STORY PRESENT</button>
+</div>
+
+<div class="layout">
+
+  <div class="map-area">
+    <svg id="world-svg" viewBox="0 0 900 450" xmlns="http://www.w3.org/2000/svg">
+      <!-- Grid lines -->
+      <line x1="0" y1="225" x2="900" y2="225" stroke="#1a1a22" stroke-width="1"/>
+      <line x1="450" y1="0" x2="450" y2="450" stroke="#1a1a22" stroke-width="1"/>
+
+      <!-- Equator label -->
+      <text x="8" y="222" font-size="8" fill="#222" font-family="monospace">EQ</text>
+
+      <!-- Regions are rendered as circles from data -->
+      <g id="region-markers"></g>
+    </svg>
+
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#2a4d8f"></div>USA Bloc (ORION)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#b5352a"></div>New China (MANDATE)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#8b2020"></div>Eurasian Concord (DOMINION)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#8b7355"></div>Grauzone / Ungoverned</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#6b5b45"></div>Contested</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#5a5040"></div>Collapsed</div>
+    </div>
+  </div>
+
+  <div class="sidebar">
+    <h2>Region</h2>
+    <div id="region-detail">
+      <p class="default-hint">Select a region on the map or from the list below.</p>
+    </div>
+
+    <div id="region-list">
+      <h2>All Regions</h2>
+      <div id="region-list-items"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// Equirectangular projection: lng → x, lat → y
+function project(lat, lng) {
+  const x = ((lng + 180) / 360) * 900;
+  const y = ((90 - lat) / 180) * 450;
+  return { x, y };
+}
+
+const blocLabels = {
+  'aeon:bloc.usa':       'ORION / USA Bloc',
+  'aeon:bloc.new-china': 'MANDATE / New China',
+  'aeon:bloc.ec':        'DOMINION / Eurasian Concord'
+};
+
+const statusLabels = {
+  'bloc-territory': 'Bloc Territory',
+  'ungoverned':     'Ungoverned',
+  'contested':      'Contested',
+  'collapsed':      'Collapsed'
+};
+
+// Inline canon data (mirrors world.regions.jsonld — kept in sync manually until build pipeline exists)
+const regions = [
+  { id: 'aeon:location.north-america',      name: 'North America',         controlledBy: 'aeon:bloc.usa',       controlStatus: 'bloc-territory', lat: 45,   lng: -100, color: '#2a4d8f', description: 'Core ORION territory. USA, Canada, Mexico. Optimization and predictive stabilization visible in every system. Superficially stable. Dissent is predicted and neutralized before it forms.' },
+  { id: 'aeon:location.western-europe',     name: 'Western Europe',         controlledBy: 'aeon:bloc.usa',       controlStatus: 'bloc-territory', lat: 48,   lng: 2,    color: '#3a5fa8', description: 'ORION-aligned. France, UK, Benelux, Scandinavia, Italy, Iberian Peninsula. Governance structures intact but hollowed out. Quality of life highest of any region; compliance by comfort, not coercion.' },
+  { id: 'aeon:location.dach-grauzone',      name: 'DACH Grauzone',          controlledBy: null,                  controlStatus: 'ungoverned',     lat: 47.5, lng: 10.5, color: '#8b7355', description: 'Germany, Austria, Switzerland. Contested buffer zone. No laws. No state. Everyone for themselves. All three AIs watch — none dares claim it.' },
+  { id: 'aeon:location.eastern-europe',     name: 'Eastern Europe',         controlledBy: null,                  controlStatus: 'contested',      lat: 52,   lng: 22,   color: '#6b5b45', description: 'Poland, Baltics, Balkans. Between ORION and DOMINION — shifting front lines, two enforcement models, population caught between.' },
+  { id: 'aeon:location.russia-siberia',     name: 'Russia & Siberia',       controlledBy: 'aeon:bloc.ec',        controlStatus: 'bloc-territory', lat: 62,   lng: 90,   color: '#8b2020', description: 'DOMINION core. Vast, militarized, permanently mobilized. Civilian life structured as extension of military function.' },
+  { id: 'aeon:location.central-asia',       name: 'Central Asia',           controlledBy: 'aeon:bloc.ec',        controlStatus: 'bloc-territory', lat: 44,   lng: 65,   color: '#7a1c1c', description: 'Former Soviet states under DOMINION logistics. Resource extraction zones.' },
+  { id: 'aeon:location.korea-peninsula',    name: 'Korean Peninsula',       controlledBy: 'aeon:bloc.ec',        controlStatus: 'bloc-territory', lat: 37,   lng: 127.5,color: '#8b2020', description: 'DOMINION territory. Reunification was forced. Heavily militarized model population.' },
+  { id: 'aeon:location.middle-east',        name: 'Middle East',            controlledBy: null,                  controlStatus: 'contested',      lat: 28,   lng: 44,   color: '#7a6040', description: 'Fractured between blocs. Oil infrastructure maintained cooperatively — destroying it would hurt all three.' },
+  { id: 'aeon:location.china-core',         name: 'China & East Asia',      controlledBy: 'aeon:bloc.new-china', controlStatus: 'bloc-territory', lat: 35,   lng: 105,  color: '#b5352a', description: 'MANDATE core. CIU standard issue. Daily compliance verification is the structure of life. Citizens designated, not named.' },
+  { id: 'aeon:location.southeast-asia',     name: 'Southeast Asia',         controlledBy: 'aeon:bloc.new-china', controlStatus: 'bloc-territory', lat: 12,   lng: 105,  color: '#c44040', description: 'MANDATE-expanded. Vietnam, Thailand, Myanmar and more. CIU rollout thinner than core China.' },
+  { id: 'aeon:location.japan',              name: 'Japan',                  controlledBy: 'aeon:bloc.usa',       controlStatus: 'bloc-territory', lat: 36,   lng: 138,  color: '#2a4d8f', description: 'ORION-aligned. Chose USA bloc over New China. Technically autonomous, practically integrated.' },
+  { id: 'aeon:location.india-subcontinent', name: 'Indian Subcontinent',    controlledBy: null,                  controlStatus: 'ungoverned',     lat: 22,   lng: 80,   color: '#9b8060', description: 'The anomaly. No bloc absorbed it — population too large, diversity too complex. Chaotic but functional. Operating without AI governance.' },
+  { id: 'aeon:location.africa',             name: 'Africa',                 controlledBy: null,                  controlStatus: 'collapsed',      lat: 5,    lng: 22,   color: '#5a5040', description: 'Resources extracted by automated logistics. No interest in governing the population. City-states and warlord structures persist.' },
+  { id: 'aeon:location.south-america',      name: 'South America',          controlledBy: null,                  controlStatus: 'contested',      lat: -15,  lng: -58,  color: '#3a6080', description: 'Partial ORION influence south; ungoverned Amazon basin; Brazil contested. No bloc fully committed to absorbing it.' },
+  { id: 'aeon:location.oceania',            name: 'Oceania',                controlledBy: 'aeon:bloc.usa',       controlStatus: 'bloc-territory', lat: -28,  lng: 140,  color: '#2a4d8f', description: "Australia and New Zealand. ORION's most comfortable territory — high compliance, low friction." }
+];
+
+function renderDetail(region) {
+  const controlled = region.controlledBy ? blocLabels[region.controlledBy] : 'None';
+  const statusClass = 'status-' + region.controlStatus;
+  const statusLabel = statusLabels[region.controlStatus] || region.controlStatus;
+  document.getElementById('region-detail').innerHTML = `
+    <div class="region-card visible">
+      <h3>${region.name}</h3>
+      <div class="controlled-by">Controlled by: ${controlled}</div>
+      <span class="status-badge ${statusClass}">${statusLabel}</span>
+      <p>${region.description}</p>
+    </div>
+  `;
+}
+
+function buildMap() {
+  const g = document.getElementById('region-markers');
+  g.innerHTML = '';
+  regions.forEach(r => {
+    const { x, y } = project(r.lat, r.lng);
+    const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    circle.setAttribute('cx', x);
+    circle.setAttribute('cy', y);
+    circle.setAttribute('r', r.controlStatus === 'ungoverned' ? 10 : 14);
+    circle.setAttribute('fill', r.color);
+    circle.setAttribute('fill-opacity', r.controlStatus === 'collapsed' ? '0.5' : '0.75');
+    circle.setAttribute('stroke', r.color);
+    circle.setAttribute('stroke-width', r.id === 'aeon:location.dach-grauzone' ? '2' : '0');
+    circle.setAttribute('stroke-dasharray', r.id === 'aeon:location.dach-grauzone' ? '4,2' : 'none');
+    circle.classList.add('region-dot');
+    circle.addEventListener('click', () => renderDetail(r));
+
+    const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    label.setAttribute('x', x);
+    label.setAttribute('y', y + 22);
+    label.setAttribute('text-anchor', 'middle');
+    label.classList.add('region-label');
+    label.textContent = r.name;
+
+    g.appendChild(circle);
+    g.appendChild(label);
+  });
+}
+
+function buildList() {
+  const container = document.getElementById('region-list-items');
+  regions.forEach(r => {
+    const item = document.createElement('div');
+    item.className = 'region-list-item';
+    item.innerHTML = `<div class="dot" style="background:${r.color}"></div>${r.name}`;
+    item.addEventListener('click', () => renderDetail(r));
+    container.appendChild(item);
+  });
+}
+
+// Timeline era switching (visual placeholder — full implementation with per-era data later)
+document.querySelectorAll('.timeline-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.timeline-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const era = btn.dataset.era;
+    const hint = era === 'present'
+      ? ''
+      : `<p class="default-hint">[${era === 'pre' ? 'Pre-Cascade world state — nation-states intact' : 'T0 — Cascade Event, bloc consolidation beginning'}]<br><br>Full per-era rendering coming in next iteration.</p>`;
+    if (hint) document.getElementById('region-detail').innerHTML = hint;
+  });
+});
+
+buildMap();
+buildList();
+</script>
+</body>
+</html>
