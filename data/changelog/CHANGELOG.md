@@ -1,5 +1,15 @@
 # Aeonthera – Changelog
 
+## [0.6.0] – 2026-05-26
+### Added
+- context + schemas: City, Village, Settlement types; placeType, population properties
+- progression schema: locatedAt property (character position per chapter)
+- world.places.jsonld: David's DACH Settlement, Mei Ling's Sector 14-G, Sergei's Barracks 7, AXIOM Cell-01
+- progression/david.json: locatedAt + ch02 state (System Initializing status effect)
+- web/map/index.html: vollständig neu — Charakter-Marker mit Puls-Animation, Städte/Siedlungen,
+  Kapitel-Selector, Layer-Toggle (Regions/Places/Characters), Charakter-Panel mit Stats/Equipment/
+  Inventory/Abilities/Skills/StatusEffekte, Location-Panel mit Status-Badge
+
 ## [0.5.0] – 2026-05-26
 ### Added
 - context + schemas: Location type; controlledBy, controlStatus, coordinatesLat/Lng, mapColor, partOf, includes properties

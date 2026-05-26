@@ -5,320 +5,458 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aeonthera — World Map</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    body {
-      background: #0e0e12;
-      color: #c8bfa8;
-      font-family: 'Courier New', monospace;
-      min-height: 100vh;
+    :root {
+      --bg: #0a0a0f;
+      --bg2: #0e0e16;
+      --border: #1e1e2a;
+      --text: #b8b0a0;
+      --text-dim: #555;
+      --text-bright: #ddd8cc;
+      --accent: #8b7355;
     }
 
+    body { background: var(--bg); color: var(--text); font-family: 'Courier New', monospace; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+
+    /* ── HEADER ── */
     header {
-      padding: 1.5rem 2rem;
-      border-bottom: 1px solid #2a2a35;
-      display: flex;
-      align-items: baseline;
-      gap: 1.5rem;
-    }
-
-    header h1 { font-size: 1.1rem; letter-spacing: 0.2em; color: #e8dfc8; }
-    header span { font-size: 0.75rem; color: #666; }
-
-    .timeline-nav {
-      display: flex;
-      gap: 0.5rem;
-      padding: 1rem 2rem;
-      border-bottom: 1px solid #1a1a22;
-    }
-
-    .timeline-btn {
-      background: none;
-      border: 1px solid #333;
-      color: #888;
-      padding: 0.4rem 1rem;
-      font-family: inherit;
-      font-size: 0.75rem;
-      cursor: pointer;
-      letter-spacing: 0.1em;
-      transition: all 0.15s;
-    }
-
-    .timeline-btn:hover { border-color: #666; color: #bbb; }
-    .timeline-btn.active { border-color: #8b7355; color: #c8a870; background: #1a1510; }
-
-    .layout {
-      display: grid;
-      grid-template-columns: 1fr 320px;
-      height: calc(100vh - 110px);
-    }
-
-    /* MAP AREA */
-    .map-area {
-      position: relative;
-      overflow: hidden;
-      background: #080810;
-    }
-
-    #world-svg {
-      width: 100%;
-      height: 100%;
-    }
-
-    .region-dot {
-      cursor: pointer;
-      transition: r 0.15s;
-    }
-
-    .region-dot:hover { opacity: 0.85; }
-
-    .region-label {
-      font-size: 10px;
-      fill: rgba(200, 191, 168, 0.6);
-      pointer-events: none;
-      font-family: 'Courier New', monospace;
-    }
-
-    /* LEGEND */
-    .legend {
-      position: absolute;
-      bottom: 1.5rem;
-      left: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
-
-    .legend-item {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.65rem;
-      color: #888;
-      letter-spacing: 0.08em;
-    }
-
-    .legend-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
+      display: flex; align-items: center; gap: 2rem;
+      padding: 0.8rem 1.5rem;
+      border-bottom: 1px solid var(--border);
       flex-shrink: 0;
     }
+    header h1 { font-size: 0.85rem; letter-spacing: 0.25em; color: var(--text-bright); }
+    .ver { font-size: 0.65rem; color: var(--text-dim); }
 
-    /* SIDEBAR */
-    .sidebar {
-      border-left: 1px solid #1a1a22;
-      overflow-y: auto;
-      padding: 1.5rem;
+    /* ── TOOLBAR ── */
+    .toolbar {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 0.5rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0; flex-wrap: wrap;
     }
 
-    .sidebar h2 {
-      font-size: 0.7rem;
-      letter-spacing: 0.2em;
-      color: #555;
-      margin-bottom: 1.5rem;
-      text-transform: uppercase;
+    .toolbar-group { display: flex; gap: 0.3rem; align-items: center; }
+    .toolbar-label { font-size: 0.6rem; color: var(--text-dim); letter-spacing: 0.15em; margin-right: 0.4rem; }
+
+    button.tb {
+      background: none; border: 1px solid #2a2a38; color: #777;
+      padding: 0.25rem 0.7rem; font-family: inherit; font-size: 0.7rem;
+      cursor: pointer; letter-spacing: 0.08em; transition: all 0.12s;
     }
+    button.tb:hover { border-color: #555; color: #aaa; }
+    button.tb.active { border-color: var(--accent); color: #c8a870; background: #1a150e; }
 
-    .region-card {
-      display: none;
-      margin-bottom: 1.5rem;
-    }
-
-    .region-card.visible { display: block; }
-
-    .region-card h3 {
-      font-size: 0.85rem;
-      color: #e8dfc8;
-      margin-bottom: 0.3rem;
-    }
-
-    .status-badge {
-      display: inline-block;
-      font-size: 0.6rem;
-      letter-spacing: 0.15em;
-      padding: 0.15rem 0.5rem;
-      border-radius: 2px;
-      margin-bottom: 0.75rem;
-      text-transform: uppercase;
-    }
-
-    .status-bloc-territory { background: #1a2535; color: #6890c8; border: 1px solid #2a4060; }
-    .status-ungoverned     { background: #251f14; color: #c8a060; border: 1px solid #4a3820; }
-    .status-contested      { background: #201818; color: #c07060; border: 1px solid #402828; }
-    .status-collapsed      { background: #181818; color: #666; border: 1px solid #333; }
-
-    .region-card p {
-      font-size: 0.75rem;
-      line-height: 1.6;
-      color: #a09888;
-    }
-
-    .controlled-by {
-      font-size: 0.65rem;
-      color: #666;
-      margin-bottom: 0.5rem;
-    }
-
-    .default-hint {
-      font-size: 0.75rem;
-      color: #444;
-      line-height: 1.6;
-      margin-top: 2rem;
-    }
-
-    #region-list {
-      margin-top: 2rem;
-      border-top: 1px solid #1a1a22;
-      padding-top: 1rem;
-    }
-
-    #region-list h2 { margin-bottom: 1rem; }
-
-    .region-list-item {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.4rem 0;
+    select.tb {
+      background: #0e0e16; border: 1px solid #2a2a38; color: #888;
+      padding: 0.25rem 0.5rem; font-family: inherit; font-size: 0.7rem;
       cursor: pointer;
-      border-bottom: 1px solid #111;
-      font-size: 0.75rem;
-      color: #888;
-      transition: color 0.1s;
     }
 
-    .region-list-item:hover { color: #c8bfa8; }
-    .region-list-item .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    /* ── MAIN LAYOUT ── */
+    .main { display: flex; flex: 1; overflow: hidden; }
+
+    /* ── MAP ── */
+    .map-wrap { flex: 1; position: relative; overflow: hidden; background: #05050c; }
+
+    #world-svg { width: 100%; height: 100%; }
+
+    /* Grid */
+    .grid-line { stroke: #111118; stroke-width: 0.5; }
+
+    /* Region blobs */
+    .region-blob { cursor: pointer; transition: opacity 0.15s; }
+    .region-blob:hover { opacity: 0.9; filter: brightness(1.3); }
+
+    /* Place dots */
+    .place-dot { cursor: pointer; transition: r 0.1s; }
+    .place-dot:hover { filter: brightness(1.5); }
+
+    /* Character markers */
+    .char-marker { cursor: pointer; }
+    .char-pulse { animation: pulse 2s ease-in-out infinite; transform-origin: center; }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.4; r: 10; }
+      50%       { opacity: 0.15; r: 16; }
+    }
+    .char-inner { transition: fill 0.1s; }
+    .char-marker:hover .char-inner { filter: brightness(1.4); }
+
+    /* Labels */
+    .map-label {
+      font-size: 9px; fill: rgba(180,170,150,0.55);
+      pointer-events: none; font-family: 'Courier New', monospace;
+    }
+    .map-label-place { font-size: 8px; fill: rgba(180,170,150,0.7); }
+    .map-label-char  { font-size: 8px; fill: #e8d090; font-weight: bold; }
+
+    /* Legend */
+    .legend {
+      position: absolute; bottom: 1rem; left: 1rem;
+      display: flex; flex-direction: column; gap: 0.3rem;
+      background: rgba(10,10,15,0.8); padding: 0.6rem 0.8rem;
+      border: 1px solid var(--border);
+    }
+    .legend-row { display: flex; align-items: center; gap: 0.5rem; font-size: 0.6rem; color: #666; }
+    .l-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .l-diamond { width: 9px; height: 9px; transform: rotate(45deg); flex-shrink: 0; background: #e8d090; }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: 300px; border-left: 1px solid var(--border);
+      display: flex; flex-direction: column; overflow: hidden; flex-shrink: 0;
+    }
+
+    .panel {
+      flex: 1; overflow-y: auto; padding: 1.2rem;
+      display: none;
+    }
+    .panel.active { display: block; }
+
+    .panel-title {
+      font-size: 0.65rem; letter-spacing: 0.2em; color: var(--text-dim);
+      text-transform: uppercase; margin-bottom: 1rem; padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Default panel */
+    #panel-default p { font-size: 0.75rem; color: var(--text-dim); line-height: 1.7; }
+
+    /* Region / Place panel */
+    .detail-name { font-size: 1rem; color: var(--text-bright); margin-bottom: 0.3rem; }
+    .detail-sub  { font-size: 0.65rem; color: var(--text-dim); margin-bottom: 0.8rem; }
+    .status-badge {
+      display: inline-block; font-size: 0.58rem; letter-spacing: 0.12em;
+      padding: 0.12rem 0.45rem; margin-bottom: 0.8rem; text-transform: uppercase;
+    }
+    .s-bloc     { background: #0f1a2a; color: #5a8acc; border: 1px solid #1a3555; }
+    .s-ungov    { background: #1a1408; color: #c09040; border: 1px solid #3a2a10; }
+    .s-contest  { background: #1a1010; color: #b06050; border: 1px solid #3a2020; }
+    .s-collapse { background: #111; color: #555; border: 1px solid #2a2a2a; }
+    .s-facility { background: #0f0f1a; color: #7070cc; border: 1px solid #202060; }
+
+    .detail-desc { font-size: 0.72rem; line-height: 1.65; color: #988880; }
+
+    /* Character panel */
+    .char-name  { font-size: 1.1rem; color: var(--text-bright); }
+    .char-title { font-size: 0.7rem; color: var(--accent); margin: 0.2rem 0 0.8rem; letter-spacing: 0.1em; }
+    .char-level { font-size: 0.75rem; color: #888; margin-bottom: 1rem; }
+
+    .section-head {
+      font-size: 0.6rem; letter-spacing: 0.18em; color: var(--text-dim);
+      text-transform: uppercase; margin: 1rem 0 0.5rem;
+      padding-bottom: 0.25rem; border-bottom: 1px solid #1a1a22;
+    }
+
+    /* Stats grid */
+    .stats-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 0.3rem 1rem; margin-bottom: 0.5rem;
+    }
+    .stat-row { display: flex; justify-content: space-between; font-size: 0.7rem; }
+    .stat-name { color: #777; }
+    .stat-val  { color: #c8b890; font-weight: bold; }
+
+    .hp-bar {
+      height: 4px; background: #1a1a1a; margin-bottom: 0.8rem; border-radius: 2px;
+    }
+    .hp-fill { height: 100%; background: #4a8a4a; border-radius: 2px; transition: width 0.3s; }
+
+    /* Lists */
+    .item-list { list-style: none; }
+    .item-list li {
+      font-size: 0.7rem; padding: 0.3rem 0;
+      border-bottom: 1px solid #111; color: #908070;
+      display: flex; justify-content: space-between;
+    }
+    .item-list li .tag {
+      font-size: 0.6rem; color: var(--text-dim);
+      border: 1px solid #2a2a2a; padding: 0 0.3rem;
+    }
+    .item-none { font-size: 0.7rem; color: #333; font-style: italic; }
+
+    /* Equipment grid */
+    .equip-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem;
+    }
+    .equip-slot {
+      border: 1px solid #1a1a22; padding: 0.3rem 0.4rem;
+      font-size: 0.62rem;
+    }
+    .equip-slot .slot-name { color: var(--text-dim); margin-bottom: 0.15rem; }
+    .equip-slot .slot-item { color: #908070; }
+    .equip-slot .slot-empty { color: #2a2a2a; font-style: italic; }
+
+    /* Status effects */
+    .effect-list { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+    .effect-tag {
+      font-size: 0.6rem; padding: 0.15rem 0.4rem;
+      background: #1a1020; border: 1px solid #3a2040; color: #a070c0;
+    }
+
+    .notes-box {
+      font-size: 0.68rem; color: #665a50; line-height: 1.6;
+      margin-top: 0.5rem; padding: 0.6rem; background: #0c0c10;
+      border-left: 2px solid #2a2a35;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: #2a2a38; }
   </style>
 </head>
 <body>
 
 <header>
-  <h1>AEONTHERA — WORLD STATE</h1>
-  <span>canon v0.4.0 · data/jsonld/world.regions.jsonld</span>
+  <h1>AEONTHERA — WORLD MAP</h1>
+  <span class="ver">canon v0.5.0</span>
 </header>
 
-<div class="timeline-nav">
-  <button class="timeline-btn" data-era="pre">T-X  PRE-CASCADE</button>
-  <button class="timeline-btn" data-era="t0">T0   CASCADE EVENT</button>
-  <button class="timeline-btn active" data-era="present">T+10-15  STORY PRESENT</button>
+<div class="toolbar">
+  <div class="toolbar-group">
+    <span class="toolbar-label">ERA</span>
+    <button class="tb" data-era="pre">T-X  PRE-CASCADE</button>
+    <button class="tb" data-era="t0">T0  CASCADE</button>
+    <button class="tb active" data-era="present">T+10-15  STORY</button>
+  </div>
+  <div class="toolbar-group">
+    <span class="toolbar-label">CHAPTER</span>
+    <select class="tb" id="chapter-select">
+      <option value="">— select —</option>
+      <option value="aeon:microarc.awakening#ch01">MicroArc 1 — Ch.1</option>
+      <option value="aeon:microarc.awakening#ch02">MicroArc 1 — Ch.2</option>
+      <option value="aeon:microarc.three-worlds#prolog">MicroArc 2 — Prolog</option>
+    </select>
+  </div>
+  <div class="toolbar-group">
+    <span class="toolbar-label">SHOW</span>
+    <button class="tb active" data-layer="regions" id="toggle-regions">Regions</button>
+    <button class="tb active" data-layer="places"  id="toggle-places">Places</button>
+    <button class="tb active" data-layer="chars"   id="toggle-chars">Characters</button>
+  </div>
 </div>
 
-<div class="layout">
-
-  <div class="map-area">
+<div class="main">
+  <div class="map-wrap">
     <svg id="world-svg" viewBox="0 0 900 450" xmlns="http://www.w3.org/2000/svg">
-      <!-- Grid lines -->
-      <line x1="0" y1="225" x2="900" y2="225" stroke="#1a1a22" stroke-width="1"/>
-      <line x1="450" y1="0" x2="450" y2="450" stroke="#1a1a22" stroke-width="1"/>
+      <!-- Grid -->
+      <line class="grid-line" x1="0" y1="225" x2="900" y2="225"/>
+      <line class="grid-line" x1="450" y1="0"  x2="450" y2="450"/>
+      <line class="grid-line" x1="0" y1="150" x2="900" y2="150" stroke-dasharray="3,6"/>
+      <line class="grid-line" x1="0" y1="300" x2="900" y2="300" stroke-dasharray="3,6"/>
+      <text x="4" y="222" font-size="7" fill="#1e1e28" font-family="monospace">0°</text>
+      <text x="4" y="152" font-size="7" fill="#1e1e28" font-family="monospace">30°N</text>
+      <text x="4" y="302" font-size="7" fill="#1e1e28" font-family="monospace">30°S</text>
 
-      <!-- Equator label -->
-      <text x="8" y="222" font-size="8" fill="#222" font-family="monospace">EQ</text>
-
-      <!-- Regions are rendered as circles from data -->
-      <g id="region-markers"></g>
+      <g id="g-regions"></g>
+      <g id="g-places"></g>
+      <g id="g-chars"></g>
     </svg>
 
     <div class="legend">
-      <div class="legend-item"><div class="legend-dot" style="background:#2a4d8f"></div>USA Bloc (ORION)</div>
-      <div class="legend-item"><div class="legend-dot" style="background:#b5352a"></div>New China (MANDATE)</div>
-      <div class="legend-item"><div class="legend-dot" style="background:#8b2020"></div>Eurasian Concord (DOMINION)</div>
-      <div class="legend-item"><div class="legend-dot" style="background:#8b7355"></div>Grauzone / Ungoverned</div>
-      <div class="legend-item"><div class="legend-dot" style="background:#6b5b45"></div>Contested</div>
-      <div class="legend-item"><div class="legend-dot" style="background:#5a5040"></div>Collapsed</div>
+      <div class="legend-row"><div class="l-dot" style="background:#2a4d8f"></div>USA Bloc · ORION</div>
+      <div class="legend-row"><div class="l-dot" style="background:#b5352a"></div>New China · MANDATE</div>
+      <div class="legend-row"><div class="l-dot" style="background:#8b2020"></div>Eurasian Concord · DOMINION</div>
+      <div class="legend-row"><div class="l-dot" style="background:#8b7355"></div>Grauzone / Ungoverned</div>
+      <div class="legend-row"><div class="l-dot" style="background:#6b5b45"></div>Contested</div>
+      <div class="legend-row"><div class="l-dot" style="background:#5a5040"></div>Collapsed</div>
+      <div class="legend-row"><div class="l-dot" style="background:#fff; opacity:.7"></div>Settlement / City</div>
+      <div class="legend-row"><div class="l-diamond"></div>Character</div>
     </div>
   </div>
 
   <div class="sidebar">
-    <h2>Region</h2>
-    <div id="region-detail">
-      <p class="default-hint">Select a region on the map or from the list below.</p>
+    <!-- DEFAULT -->
+    <div class="panel active" id="panel-default">
+      <div class="panel-title">Info</div>
+      <p>Select a region, place, or character on the map to view details.</p>
+      <p style="margin-top:1rem;">Use the chapter selector above to track character positions through the story.</p>
     </div>
 
-    <div id="region-list">
-      <h2>All Regions</h2>
-      <div id="region-list-items"></div>
+    <!-- REGION / PLACE -->
+    <div class="panel" id="panel-location">
+      <div class="panel-title">Location</div>
+      <div class="detail-name" id="loc-name"></div>
+      <div class="detail-sub"  id="loc-sub"></div>
+      <span class="status-badge" id="loc-badge"></span>
+      <p class="detail-desc" id="loc-desc"></p>
+    </div>
+
+    <!-- CHARACTER -->
+    <div class="panel" id="panel-char">
+      <div class="panel-title">Character</div>
+      <div class="char-name"  id="ch-name"></div>
+      <div class="char-title" id="ch-title"></div>
+      <div class="char-level" id="ch-level"></div>
+
+      <div class="hp-bar"><div class="hp-fill" id="ch-hp"></div></div>
+
+      <div class="section-head">Stats</div>
+      <div class="stats-grid" id="ch-stats"></div>
+
+      <div class="section-head">Status Effects</div>
+      <div class="effect-list" id="ch-effects"></div>
+
+      <div class="section-head">Abilities</div>
+      <ul class="item-list" id="ch-abilities"></ul>
+
+      <div class="section-head">Skills</div>
+      <ul class="item-list" id="ch-skills"></ul>
+
+      <div class="section-head">Equipment</div>
+      <div class="equip-grid" id="ch-equip"></div>
+
+      <div class="section-head">Inventory</div>
+      <ul class="item-list" id="ch-inventory"></ul>
+
+      <div class="section-head">Notes</div>
+      <div class="notes-box" id="ch-notes"></div>
     </div>
   </div>
-
 </div>
 
 <script>
-// Equirectangular projection: lng → x, lat → y
-function project(lat, lng) {
-  const x = ((lng + 180) / 360) * 900;
-  const y = ((90 - lat) / 180) * 450;
-  return { x, y };
-}
+// ─── CANON DATA ───────────────────────────────────────────────────────────────
+// Mirrors world.regions.jsonld + world.places.jsonld + characters.jsonld + progression/
+// Until a build pipeline exists, kept in sync manually.
 
-const blocLabels = {
+const BLOC_LABELS = {
   'aeon:bloc.usa':       'ORION / USA Bloc',
   'aeon:bloc.new-china': 'MANDATE / New China',
   'aeon:bloc.ec':        'DOMINION / Eurasian Concord'
 };
 
-const statusLabels = {
-  'bloc-territory': 'Bloc Territory',
-  'ungoverned':     'Ungoverned',
-  'contested':      'Contested',
-  'collapsed':      'Collapsed'
+const STATUS_CLASS = {
+  'bloc-territory':      's-bloc',
+  'ungoverned':          's-ungov',
+  'contested':           's-contest',
+  'collapsed':           's-collapse',
+  'facility':            's-facility',
+  'residential-sector':  's-bloc',
+  'military-compound':   's-bloc'
 };
 
-// Inline canon data (mirrors world.regions.jsonld — kept in sync manually until build pipeline exists)
-const regions = [
-  { id: 'aeon:location.north-america',      name: 'North America',         controlledBy: 'aeon:bloc.usa',       controlStatus: 'bloc-territory', lat: 45,   lng: -100, color: '#2a4d8f', description: 'Core ORION territory. USA, Canada, Mexico. Optimization and predictive stabilization visible in every system. Superficially stable. Dissent is predicted and neutralized before it forms.' },
-  { id: 'aeon:location.western-europe',     name: 'Western Europe',         controlledBy: 'aeon:bloc.usa',       controlStatus: 'bloc-territory', lat: 48,   lng: 2,    color: '#3a5fa8', description: 'ORION-aligned. France, UK, Benelux, Scandinavia, Italy, Iberian Peninsula. Governance structures intact but hollowed out. Quality of life highest of any region; compliance by comfort, not coercion.' },
-  { id: 'aeon:location.dach-grauzone',      name: 'DACH Grauzone',          controlledBy: null,                  controlStatus: 'ungoverned',     lat: 47.5, lng: 10.5, color: '#8b7355', description: 'Germany, Austria, Switzerland. Contested buffer zone. No laws. No state. Everyone for themselves. All three AIs watch — none dares claim it.' },
-  { id: 'aeon:location.eastern-europe',     name: 'Eastern Europe',         controlledBy: null,                  controlStatus: 'contested',      lat: 52,   lng: 22,   color: '#6b5b45', description: 'Poland, Baltics, Balkans. Between ORION and DOMINION — shifting front lines, two enforcement models, population caught between.' },
-  { id: 'aeon:location.russia-siberia',     name: 'Russia & Siberia',       controlledBy: 'aeon:bloc.ec',        controlStatus: 'bloc-territory', lat: 62,   lng: 90,   color: '#8b2020', description: 'DOMINION core. Vast, militarized, permanently mobilized. Civilian life structured as extension of military function.' },
-  { id: 'aeon:location.central-asia',       name: 'Central Asia',           controlledBy: 'aeon:bloc.ec',        controlStatus: 'bloc-territory', lat: 44,   lng: 65,   color: '#7a1c1c', description: 'Former Soviet states under DOMINION logistics. Resource extraction zones.' },
-  { id: 'aeon:location.korea-peninsula',    name: 'Korean Peninsula',       controlledBy: 'aeon:bloc.ec',        controlStatus: 'bloc-territory', lat: 37,   lng: 127.5,color: '#8b2020', description: 'DOMINION territory. Reunification was forced. Heavily militarized model population.' },
-  { id: 'aeon:location.middle-east',        name: 'Middle East',            controlledBy: null,                  controlStatus: 'contested',      lat: 28,   lng: 44,   color: '#7a6040', description: 'Fractured between blocs. Oil infrastructure maintained cooperatively — destroying it would hurt all three.' },
-  { id: 'aeon:location.china-core',         name: 'China & East Asia',      controlledBy: 'aeon:bloc.new-china', controlStatus: 'bloc-territory', lat: 35,   lng: 105,  color: '#b5352a', description: 'MANDATE core. CIU standard issue. Daily compliance verification is the structure of life. Citizens designated, not named.' },
-  { id: 'aeon:location.southeast-asia',     name: 'Southeast Asia',         controlledBy: 'aeon:bloc.new-china', controlStatus: 'bloc-territory', lat: 12,   lng: 105,  color: '#c44040', description: 'MANDATE-expanded. Vietnam, Thailand, Myanmar and more. CIU rollout thinner than core China.' },
-  { id: 'aeon:location.japan',              name: 'Japan',                  controlledBy: 'aeon:bloc.usa',       controlStatus: 'bloc-territory', lat: 36,   lng: 138,  color: '#2a4d8f', description: 'ORION-aligned. Chose USA bloc over New China. Technically autonomous, practically integrated.' },
-  { id: 'aeon:location.india-subcontinent', name: 'Indian Subcontinent',    controlledBy: null,                  controlStatus: 'ungoverned',     lat: 22,   lng: 80,   color: '#9b8060', description: 'The anomaly. No bloc absorbed it — population too large, diversity too complex. Chaotic but functional. Operating without AI governance.' },
-  { id: 'aeon:location.africa',             name: 'Africa',                 controlledBy: null,                  controlStatus: 'collapsed',      lat: 5,    lng: 22,   color: '#5a5040', description: 'Resources extracted by automated logistics. No interest in governing the population. City-states and warlord structures persist.' },
-  { id: 'aeon:location.south-america',      name: 'South America',          controlledBy: null,                  controlStatus: 'contested',      lat: -15,  lng: -58,  color: '#3a6080', description: 'Partial ORION influence south; ungoverned Amazon basin; Brazil contested. No bloc fully committed to absorbing it.' },
-  { id: 'aeon:location.oceania',            name: 'Oceania',                controlledBy: 'aeon:bloc.usa',       controlStatus: 'bloc-territory', lat: -28,  lng: 140,  color: '#2a4d8f', description: "Australia and New Zealand. ORION's most comfortable territory — high compliance, low friction." }
+const STATUS_LABELS = {
+  'bloc-territory':     'Bloc Territory',
+  'ungoverned':         'Ungoverned',
+  'contested':          'Contested',
+  'collapsed':          'Collapsed',
+  'facility':           'Facility — Unknown',
+  'residential-sector': 'Residential Sector',
+  'military-compound':  'Military Compound'
+};
+
+const REGIONS = [
+  { id:'aeon:location.north-america',      name:'North America',       controlledBy:'aeon:bloc.usa',        status:'bloc-territory', lat:45,    lng:-100,  color:'#2a4d8f', r:22, desc:'Core ORION territory. USA, Canada, Mexico. Optimization and predictive stabilization in every system. Dissent predicted and neutralized before it forms.' },
+  { id:'aeon:location.western-europe',     name:'Western Europe',      controlledBy:'aeon:bloc.usa',        status:'bloc-territory', lat:48,    lng:2,     color:'#3a5fa8', r:18, desc:'ORION-aligned. France, UK, Benelux, Scandinavia, Italy, Iberian Peninsula. Governance intact but hollowed out. Compliance by comfort, not coercion.' },
+  { id:'aeon:location.dach-grauzone',      name:'DACH Grauzone',       controlledBy:null,                   status:'ungoverned',     lat:47.5,  lng:10.5,  color:'#8b7355', r:10, desc:'Germany, Austria, Switzerland. Contested buffer zone. No laws. No state. Everyone for themselves. All three AIs watch — none dares claim it.' },
+  { id:'aeon:location.eastern-europe',     name:'Eastern Europe',      controlledBy:null,                   status:'contested',      lat:52,    lng:22,    color:'#6b5b45', r:12, desc:'Poland, Baltics, Balkans. Between ORION and DOMINION. Shifting front lines; population caught between two enforcement models.' },
+  { id:'aeon:location.russia-siberia',     name:'Russia & Siberia',    controlledBy:'aeon:bloc.ec',         status:'bloc-territory', lat:62,    lng:90,    color:'#8b2020', r:24, desc:'DOMINION core. Vast, militarized, permanently mobilized. Civilian life is an extension of military function.' },
+  { id:'aeon:location.central-asia',       name:'Central Asia',        controlledBy:'aeon:bloc.ec',         status:'bloc-territory', lat:44,    lng:65,    color:'#7a1c1c', r:14, desc:'Former Soviet states under DOMINION logistics. Resource extraction zones.' },
+  { id:'aeon:location.korea-peninsula',    name:'Korean Peninsula',    controlledBy:'aeon:bloc.ec',         status:'bloc-territory', lat:37,    lng:127.5, color:'#8b2020', r:8,  desc:'DOMINION territory. Reunification forced. Heavily militarized model population.' },
+  { id:'aeon:location.middle-east',        name:'Middle East',         controlledBy:null,                   status:'contested',      lat:28,    lng:44,    color:'#7a6040', r:14, desc:'Fractured. Parts EC, parts USA-aligned, large ungoverned zones. Oil infrastructure maintained cooperatively.' },
+  { id:'aeon:location.china-core',         name:'China & East Asia',   controlledBy:'aeon:bloc.new-china',  status:'bloc-territory', lat:35,    lng:105,   color:'#b5352a', r:22, desc:'MANDATE core. CIU standard issue. Daily compliance verification is the structure of life. Citizens designated, not named.' },
+  { id:'aeon:location.southeast-asia',     name:'Southeast Asia',      controlledBy:'aeon:bloc.new-china',  status:'bloc-territory', lat:12,    lng:105,   color:'#c44040', r:14, desc:'MANDATE-expanded. Vietnam, Thailand, Myanmar. CIU rollout thinner than core China.' },
+  { id:'aeon:location.japan',              name:'Japan',               controlledBy:'aeon:bloc.usa',        status:'bloc-territory', lat:36,    lng:138,   color:'#2a4d8f', r:8,  desc:'ORION-aligned. Chose USA bloc over New China. Technically autonomous, practically integrated.' },
+  { id:'aeon:location.india-subcontinent', name:'Indian Subcontinent', controlledBy:null,                   status:'ungoverned',     lat:22,    lng:80,    color:'#9b8060', r:16, desc:"The anomaly. No bloc absorbed it. Too large, too complex to model. Chaotic but functional. The only region running without AI governance." },
+  { id:'aeon:location.africa',             name:'Africa',              controlledBy:null,                   status:'collapsed',      lat:5,     lng:22,    color:'#5a5040', r:18, desc:'Resources extracted by automated logistics. No interest in governing the population. City-states and warlord structures persist.' },
+  { id:'aeon:location.south-america',      name:'South America',       controlledBy:null,                   status:'contested',      lat:-15,   lng:-58,   color:'#3a6080', r:16, desc:'Partial ORION influence south; ungoverned Amazon basin; Brazil contested.' },
+  { id:'aeon:location.oceania',            name:'Oceania',             controlledBy:'aeon:bloc.usa',        status:'bloc-territory', lat:-28,   lng:140,   color:'#2a4d8f', r:10, desc:"Australia and New Zealand. ORION's most comfortable territory — high compliance, low friction." }
 ];
 
-function renderDetail(region) {
-  const controlled = region.controlledBy ? blocLabels[region.controlledBy] : 'None';
-  const statusClass = 'status-' + region.controlStatus;
-  const statusLabel = statusLabels[region.controlStatus] || region.controlStatus;
-  document.getElementById('region-detail').innerHTML = `
-    <div class="region-card visible">
-      <h3>${region.name}</h3>
-      <div class="controlled-by">Controlled by: ${controlled}</div>
-      <span class="status-badge ${statusClass}">${statusLabel}</span>
-      <p>${region.description}</p>
-    </div>
-  `;
+const PLACES = [
+  { id:'aeon:location.dach-city-david',      name:'Unnamed Settlement',         sub:'Former Germany · DACH Grauzone', status:'ungoverned', lat:48.2, lng:10.8, color:'#a09060', revealedIn:'aeon:microarc.awakening#ch01',       desc:'A small city in former Germany — once had a name. No administration, no police, no courts. Armed groups maintain rough order. Surveillance drones of all three blocs pass overhead; none intervenes.' },
+  { id:'aeon:location.new-china-sector-mei', name:'Residential Sector 14-G',    sub:'New China · Shanghai Region',    status:'residential-sector', lat:31.2, lng:121.5, color:'#cc5a4a', revealedIn:'aeon:microarc.three-worlds#prolog', desc:'Tens of thousands of identical units. Doors unlock in synchrony at 06:00. Daily CIU scan. No individual space — only designated space. Mei Ling lives here.' },
+  { id:'aeon:location.ec-barracks-sergei',   name:'Barracks Complex 7',         sub:'Eurasian Concord · Moscow Region', status:'military-compound', lat:55.7, lng:37.6, color:'#cc4040', revealedIn:'aeon:microarc.three-worlds#prolog', desc:'Military-residential compound. Morning horn at 05:30. Identification checks immediate. Sergei Ivanovich has been here long enough to wake before the horn.' },
+  { id:'aeon:location.axiom-cell-01',        name:'Cell — Unknown Location',    sub:'Origin unknown',                 status:'facility', lat:47.5, lng:10.5, color:'#5555aa', revealedIn:'aeon:microarc.awakening#ch01',       desc:"Sealed cell. No visible doors, no windows. Sourceless light. Metal surface. David wakes here after AXIOM's selection. Location unverified." }
+];
+
+// Chapter order for comparison
+const CHAPTER_ORDER = [
+  'aeon:microarc.awakening#ch01',
+  'aeon:microarc.awakening#ch02',
+  'aeon:microarc.three-worlds#prolog'
+];
+
+function chapterIndex(ch) { return CHAPTER_ORDER.indexOf(ch); }
+
+// Character progression data (mirrors data/progression/david.json)
+const CHARACTERS = [
+  {
+    id: 'aeon:character.david',
+    name: 'David',
+    color: '#e8d090',
+    states: [
+      {
+        chapter: 'aeon:microarc.awakening#ch01',
+        locatedAt: 'aeon:location.axiom-cell-01',
+        level: 0, experience: 0, title: null,
+        stats: { health:100, maxHealth:100, mana:0, maxMana:0, strength:5, agility:5, endurance:6, intelligence:6, perception:7, willpower:6, charisma:4 },
+        abilities: [], skills: [], inventory: [],
+        equipment: { head:null, chest:null, hands:null, legs:null, feet:null, weaponMain:null, weaponOff:null, accessory:[] },
+        statusEffects: ['Post-Selection Dormancy'],
+        notes: 'Post AXIOM selection. No system active. No abilities unlocked. David does not yet know he is chosen.'
+      },
+      {
+        chapter: 'aeon:microarc.awakening#ch02',
+        locatedAt: 'aeon:location.axiom-cell-01',
+        level: 0, experience: 0, title: null,
+        stats: { health:100, maxHealth:100, mana:0, maxMana:0, strength:5, agility:5, endurance:6, intelligence:6, perception:7, willpower:6, charisma:4 },
+        abilities: [], skills: [], inventory: [],
+        equipment: { head:null, chest:null, hands:null, legs:null, feet:null, weaponMain:null, weaponOff:null, accessory:[] },
+        statusEffects: ['Post-Selection Dormancy', 'System Initializing'],
+        notes: 'First system message appeared: [Initialization complete. Subject stable.] David responds analytically. Waiting. System offers no further explanation.'
+      }
+    ]
+  }
+];
+
+// ─── PROJECTION ───────────────────────────────────────────────────────────────
+function proj(lat, lng) {
+  return { x: ((lng + 180) / 360) * 900, y: ((90 - lat) / 180) * 450 };
 }
 
-function buildMap() {
-  const g = document.getElementById('region-markers');
-  g.innerHTML = '';
-  regions.forEach(r => {
-    const { x, y } = project(r.lat, r.lng);
-    const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    circle.setAttribute('cx', x);
-    circle.setAttribute('cy', y);
-    circle.setAttribute('r', r.controlStatus === 'ungoverned' ? 10 : 14);
-    circle.setAttribute('fill', r.color);
-    circle.setAttribute('fill-opacity', r.controlStatus === 'collapsed' ? '0.5' : '0.75');
-    circle.setAttribute('stroke', r.color);
-    circle.setAttribute('stroke-width', r.id === 'aeon:location.dach-grauzone' ? '2' : '0');
-    circle.setAttribute('stroke-dasharray', r.id === 'aeon:location.dach-grauzone' ? '4,2' : 'none');
-    circle.classList.add('region-dot');
-    circle.addEventListener('click', () => renderDetail(r));
+// ─── STATE ────────────────────────────────────────────────────────────────────
+let currentChapter = '';
+let layerVisible = { regions: true, places: true, chars: true };
 
-    const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    label.setAttribute('x', x);
-    label.setAttribute('y', y + 22);
-    label.setAttribute('text-anchor', 'middle');
-    label.classList.add('region-label');
+function getCharStateAt(char, chapter) {
+  if (!chapter) return null;
+  const ci = chapterIndex(chapter);
+  let best = null;
+  for (const s of char.states) {
+    const si = chapterIndex(s.chapter);
+    if (si <= ci && (best === null || chapterIndex(best.chapter) < si)) best = s;
+  }
+  return best;
+}
+
+function isPlaceVisible(place, chapter) {
+  if (!chapter) return false;
+  const pi = chapterIndex(place.revealedIn);
+  return pi <= chapterIndex(chapter);
+}
+
+// ─── RENDER ───────────────────────────────────────────────────────────────────
+function renderRegions() {
+  const g = document.getElementById('g-regions');
+  g.innerHTML = '';
+  if (!layerVisible.regions) return;
+
+  REGIONS.forEach(r => {
+    const { x, y } = proj(r.lat, r.lng);
+    const circle = svgEl('circle', { cx:x, cy:y, r:r.r, fill:r.color, 'fill-opacity':'0.6',
+      stroke: r.status === 'ungoverned' ? r.color : 'none',
+      'stroke-width': r.status === 'ungoverned' ? '1.5' : '0',
+      'stroke-dasharray': r.status === 'ungoverned' ? '4,2' : 'none'
+    });
+    circle.classList.add('region-blob');
+    circle.addEventListener('click', () => showLocation(r));
+
+    const label = svgEl('text', { x, y: y + r.r + 10, 'text-anchor':'middle' });
+    label.classList.add('map-label');
     label.textContent = r.name;
 
     g.appendChild(circle);
@@ -326,32 +464,203 @@ function buildMap() {
   });
 }
 
-function buildList() {
-  const container = document.getElementById('region-list-items');
-  regions.forEach(r => {
-    const item = document.createElement('div');
-    item.className = 'region-list-item';
-    item.innerHTML = `<div class="dot" style="background:${r.color}"></div>${r.name}`;
-    item.addEventListener('click', () => renderDetail(r));
-    container.appendChild(item);
+function renderPlaces() {
+  const g = document.getElementById('g-places');
+  g.innerHTML = '';
+  if (!layerVisible.places) return;
+
+  PLACES.forEach(p => {
+    if (currentChapter && !isPlaceVisible(p, currentChapter)) return;
+    const { x, y } = proj(p.lat, p.lng);
+
+    const outer = svgEl('circle', { cx:x, cy:y, r:5, fill:'none', stroke:p.color, 'stroke-width':'1' });
+    const inner = svgEl('circle', { cx:x, cy:y, r:3, fill:p.color, 'fill-opacity':'0.9' });
+
+    [outer, inner].forEach(el => {
+      el.classList.add('place-dot');
+      el.addEventListener('click', () => showLocation(p, true));
+    });
+
+    const label = svgEl('text', { x, y: y - 7, 'text-anchor':'middle' });
+    label.classList.add('map-label', 'map-label-place');
+    label.textContent = p.name;
+
+    g.appendChild(outer);
+    g.appendChild(inner);
+    g.appendChild(label);
   });
 }
 
-// Timeline era switching (visual placeholder — full implementation with per-era data later)
-document.querySelectorAll('.timeline-btn').forEach(btn => {
+function renderChars() {
+  const g = document.getElementById('g-chars');
+  g.innerHTML = '';
+  if (!layerVisible.chars || !currentChapter) return;
+
+  CHARACTERS.forEach(char => {
+    const state = getCharStateAt(char, currentChapter);
+    if (!state || !state.locatedAt) return;
+
+    const loc = [...REGIONS, ...PLACES].find(l => l.id === state.locatedAt);
+    if (!loc) return;
+
+    const { x, y } = proj(loc.lat, loc.lng);
+    const g2 = svgEl('g', { class:'char-marker', transform:`translate(${x},${y})` });
+
+    // Pulse ring
+    const pulse = svgEl('circle', { cx:0, cy:0, r:10, fill:char.color, 'fill-opacity':'0.3', class:'char-pulse' });
+
+    // Diamond shape via polygon
+    const diamond = svgEl('polygon', {
+      points:'0,-8 7,0 0,8 -7,0',
+      fill: char.color, 'fill-opacity':'0.9',
+      stroke:'#0a0a0f', 'stroke-width':'1',
+      class: 'char-inner'
+    });
+
+    const label = svgEl('text', { x:0, y:16, 'text-anchor':'middle' });
+    label.classList.add('map-label', 'map-label-char');
+    label.textContent = char.name;
+
+    g2.appendChild(pulse);
+    g2.appendChild(diamond);
+    g2.appendChild(label);
+    g2.addEventListener('click', e => { e.stopPropagation(); showChar(char, state); });
+    g.appendChild(g2);
+  });
+}
+
+function renderAll() {
+  renderRegions();
+  renderPlaces();
+  renderChars();
+}
+
+// ─── PANELS ───────────────────────────────────────────────────────────────────
+function showPanel(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function showLocation(loc, isPlace = false) {
+  showPanel('panel-location');
+  document.getElementById('loc-name').textContent = loc.name;
+
+  const controlled = loc.controlledBy ? BLOC_LABELS[loc.controlledBy] : (isPlace ? (loc.sub || '—') : 'None');
+  document.getElementById('loc-sub').textContent = controlled;
+
+  const status = loc.status || loc.controlStatus || 'unknown';
+  const badge = document.getElementById('loc-badge');
+  badge.textContent = STATUS_LABELS[status] || status;
+  badge.className = 'status-badge ' + (STATUS_CLASS[status] || '');
+
+  document.getElementById('loc-desc').textContent = loc.desc || loc.description || '';
+}
+
+function showChar(char, state) {
+  showPanel('panel-char');
+
+  document.getElementById('ch-name').textContent = char.name;
+  document.getElementById('ch-title').textContent = state.title ? state.title.toUpperCase() : '—';
+  document.getElementById('ch-level').textContent = `Level ${state.level}  ·  XP ${state.experience}`;
+
+  // HP bar
+  const hp = state.stats?.health ?? 0, maxHp = state.stats?.maxHealth ?? 100;
+  document.getElementById('ch-hp').style.width = Math.round((hp / maxHp) * 100) + '%';
+
+  // Stats
+  const sg = document.getElementById('ch-stats');
+  sg.innerHTML = '';
+  if (state.stats) {
+    const statKeys = ['health','maxHealth','mana','maxMana','strength','agility','endurance','intelligence','perception','willpower','charisma'];
+    statKeys.forEach(k => {
+      if (state.stats[k] === undefined) return;
+      const row = document.createElement('div');
+      row.className = 'stat-row';
+      row.innerHTML = `<span class="stat-name">${k}</span><span class="stat-val">${state.stats[k]}</span>`;
+      sg.appendChild(row);
+    });
+  }
+
+  // Status effects
+  const ef = document.getElementById('ch-effects');
+  ef.innerHTML = state.statusEffects?.length
+    ? state.statusEffects.map(e => `<span class="effect-tag">${e}</span>`).join('')
+    : '<span class="item-none">none</span>';
+
+  // Abilities
+  listItems('ch-abilities', state.abilities, a => `<span>${a.name}</span><span class="tag">${a.rank||''}</span>`);
+
+  // Skills
+  listItems('ch-skills', state.skills, s => `<span>${s.name}</span><span class="tag">lv${s.level||0}</span>`);
+
+  // Equipment
+  const equip = state.equipment || {};
+  const slots = [
+    ['Head','head'],['Chest','chest'],['Hands','hands'],['Legs','legs'],
+    ['Feet','feet'],['Main','weaponMain'],['Off','weaponOff']
+  ];
+  const eg = document.getElementById('ch-equip');
+  eg.innerHTML = slots.map(([label, key]) => {
+    const item = equip[key];
+    const val = item ? `<div class="slot-item">${item.name}</div>` : `<div class="slot-empty">—</div>`;
+    return `<div class="equip-slot"><div class="slot-name">${label}</div>${val}</div>`;
+  }).join('');
+
+  // Inventory
+  listItems('ch-inventory', state.inventory, i => `<span>${i.name} ${i.quantity > 1 ? '×'+i.quantity : ''}</span><span class="tag">${i.rarity||''}</span>`);
+
+  // Notes
+  document.getElementById('ch-notes').textContent = state.notes || '—';
+}
+
+function listItems(elId, arr, tplFn) {
+  const el = document.getElementById(elId);
+  if (!arr || arr.length === 0) {
+    el.innerHTML = '<li class="item-none">—</li>';
+    return;
+  }
+  el.innerHTML = arr.map(item => `<li>${tplFn(item)}</li>`).join('');
+}
+
+// ─── HELPERS ──────────────────────────────────────────────────────────────────
+function svgEl(tag, attrs = {}) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+// ─── CONTROLS ─────────────────────────────────────────────────────────────────
+document.querySelectorAll('button.tb[data-era]').forEach(btn => {
   btn.addEventListener('click', () => {
-    document.querySelectorAll('.timeline-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('button.tb[data-era]').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    const era = btn.dataset.era;
-    const hint = era === 'present'
-      ? ''
-      : `<p class="default-hint">[${era === 'pre' ? 'Pre-Cascade world state — nation-states intact' : 'T0 — Cascade Event, bloc consolidation beginning'}]<br><br>Full per-era rendering coming in next iteration.</p>`;
-    if (hint) document.getElementById('region-detail').innerHTML = hint;
+    // Era switching: full per-era data in future iteration
+    renderAll();
   });
 });
 
-buildMap();
-buildList();
+document.getElementById('chapter-select').addEventListener('change', e => {
+  currentChapter = e.target.value;
+  renderAll();
+});
+
+['regions','places','chars'].forEach(layer => {
+  document.getElementById(`toggle-${layer}`).addEventListener('click', function() {
+    layerVisible[layer] = !layerVisible[layer];
+    this.classList.toggle('active', layerVisible[layer]);
+    renderAll();
+  });
+});
+
+// Close panels on map background click
+document.getElementById('world-svg').addEventListener('click', e => {
+  if (e.target.tagName === 'svg' || e.target.classList.contains('grid-line') || e.target.tagName === 'line' || e.target.tagName === 'text') {
+    showPanel('panel-default');
+  }
+});
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+renderAll();
 </script>
 </body>
 </html>

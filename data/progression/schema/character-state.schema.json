@@ -26,6 +26,7 @@
         "level": { "type": "integer", "minimum": 0 },
         "experience": { "type": "integer", "minimum": 0 },
         "title": { "type": ["string", "null"], "description": "Character title at this point, e.g. 'Chosen'." },
+        "locatedAt": { "type": "string", "description": "Canon location ID where the character currently is, e.g. aeon:location.dach-city-david." },
         "stats": { "$ref": "#/$defs/stats" },
         "abilities": {
           "type": "array",

@@ -37,6 +37,9 @@
         "hasSystemName",
         "hasOperationName",
         "Location",
+        "City",
+        "Village",
+        "Settlement",
         "Character",
         "designation",
         "chosenBy",
@@ -233,6 +236,11 @@
           "additionalProperties": false
         },
         "includes": { "type": "string" },
+        "City": { "type": "string" },
+        "Village": { "type": "string" },
+        "Settlement": { "type": "string" },
+        "placeType": { "type": "string" },
+        "population": { "type": "string" },
         "designation": {
           "type": "string"
         },

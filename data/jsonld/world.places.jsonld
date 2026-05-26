@@ -1,0 +1,57 @@
+{
+  "@context": "context.core.jsonld",
+  "meta": {
+    "version": "1.0.0",
+    "date": "2026-05-26",
+    "changeReason": "Initial specific places: David's unnamed city, New China compliance sector, EC barracks town. Placeholder names until canon names are defined."
+  },
+  "@graph": [
+    {
+      "id": "aeon:location.dach-city-david",
+      "type": "Settlement",
+      "name": "Unnamed Settlement (DACH)",
+      "placeType": "small-city",
+      "partOf": "aeon:location.dach-grauzone",
+      "coordinatesLat": 48.2,
+      "coordinatesLng": 10.8,
+      "mapColor": "#8b7355",
+      "firstRevealedIn": "aeon:microarc.awakening#ch01",
+      "description": "A small city or suburb in former Germany — exact location unspecified. Once had a name. Now people use it out of habit, not because it describes anything precise. David lives here with his family. No administration, no police, no courts. Local armed groups maintain rough order in exchange for resources. Surveillance drones of all three blocs pass overhead regularly; none intervenes."
+    },
+    {
+      "id": "aeon:location.new-china-sector-mei",
+      "type": "Settlement",
+      "name": "Residential Sector 14-G (New China)",
+      "placeType": "residential-sector",
+      "partOf": "aeon:location.china-core",
+      "coordinatesLat": 31.2,
+      "coordinatesLng": 121.5,
+      "mapColor": "#b5352a",
+      "firstRevealedIn": "aeon:microarc.three-worlds#prolog",
+      "description": "A MANDATE-regulated residential sector. Tens of thousands of units, all identical. Doors unlock in synchrony at 06:00. The CIU is collected at the door. Scan stations at every corridor junction. No individual space — only designated space. Mei Ling (designation 586) lives in unit block C."
+    },
+    {
+      "id": "aeon:location.ec-barracks-sergei",
+      "type": "Settlement",
+      "name": "Barracks Complex 7 (Eurasian Concord)",
+      "placeType": "military-compound",
+      "partOf": "aeon:location.russia-siberia",
+      "coordinatesLat": 55.7,
+      "coordinatesLng": 37.6,
+      "mapColor": "#8b2020",
+      "firstRevealedIn": "aeon:microarc.three-worlds#prolog",
+      "description": "A DOMINION military-residential compound. Barracks, drill grounds, civilian assembly zones. Civilians are housed adjacent to the military — there is no separation between life and readiness. Morning horn at 05:30. Identification checks are immediate. Sergei Ivanovich has been here long enough that he wakes before the horn."
+    },
+    {
+      "id": "aeon:location.axiom-cell-01",
+      "type": "Settlement",
+      "name": "Cell — Unknown Location",
+      "placeType": "facility",
+      "coordinatesLat": 47.5,
+      "coordinatesLng": 10.5,
+      "mapColor": "#444466",
+      "firstRevealedIn": "aeon:microarc.awakening#ch01",
+      "description": "A sealed cell with no visible doors, no windows, no markings. Sourceless light. Metal surface. David wakes here after AXIOM's selection. Location unknown — coordinates shown are approximate to DACH region but unverified. May not be in DACH at all."
+    }
+  ]
+}

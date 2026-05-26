@@ -94,7 +94,9 @@
           "coordinatesLng": { "type": "number" },
           "mapColor": { "type": "string" },
           "partOf": { "type": "string" },
-          "includes": { "type": "string" }
+          "includes": { "type": "string" },
+          "placeType": { "type": "string" },
+          "population": { "type": "string" }
         },
         "additionalProperties": false
       }

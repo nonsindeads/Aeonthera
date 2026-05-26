@@ -1,8 +1,8 @@
 {
   "project": "Aeonthera",
   "canonical": true,
-  "version": "0.5.0",
+  "version": "0.6.0",
   "status": "bootstrap",
   "lastUpdated": "2026-05-26",
-  "notes": "World regions established. DACH Grauzone canonized. Location type + map properties in schema. Timeline extended with pre-cascade and consolidation markers."
+  "notes": "Specific places added. Character positions tracked per chapter via locatedAt. Interactive map with character markers, stats panels, chapter selector."
 }

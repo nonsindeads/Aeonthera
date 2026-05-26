@@ -36,6 +36,9 @@
     "hasOperationName": "aeon:hasOperationName",
 
     "Location": "aeon:Location",
+    "City": "aeon:City",
+    "Village": "aeon:Village",
+    "Settlement": "aeon:Settlement",
     "Character": "aeon:Character",
     "designation": "aeon:designation",
     "chosenBy": { "@id": "aeon:chosenBy", "@type": "@id" },
@@ -47,6 +50,8 @@
     "mapColor": "aeon:mapColor",
     "partOf": { "@id": "aeon:partOf", "@type": "@id" },
     "includes": "aeon:includes",
+    "placeType": "aeon:placeType",
+    "population": "aeon:population",
 
     "meta": "aeon:meta",
     "version": "aeon:version",
