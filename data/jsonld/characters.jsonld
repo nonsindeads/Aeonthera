@@ -1,0 +1,32 @@
+{
+  "@context": "context.core.jsonld",
+  "meta": {
+    "version": "1.1.0",
+    "date": "2026-05-26",
+    "changeReason": "Protagonist-MA1 mit David zusammengeführt; David als einer der Tausend Auserwählten bestätigt."
+  },
+  "@graph": [
+    {
+      "id": "aeon:character.david",
+      "type": "Character",
+      "name": "David",
+      "chosenBy": "aeon:ai.axiom",
+      "description": "Hauptprotagonist. Männlich, ehem. Deutschland, kein expliziter Block-Bezug. Familie vorhanden, pragmatisch, glaubt zu Beginn noch Zeit zu haben. Erlebt AXIOMs Schwarm-Selektion direkt (MicroArc 1); ist einer der tausend Auserwählten."
+    },
+    {
+      "id": "aeon:character.mei-ling",
+      "type": "Character",
+      "name": "Mei Ling",
+      "designation": "586",
+      "affiliatedWith": "aeon:bloc.new-china",
+      "description": "Weltbau-Perspektive: New China. Designation 586, tägliche MANDATE-Compliance-Scans via CIU. Verdeutlicht das Leben unter totaler Regulierung. Verhältnis zur Gesamthandlung noch offen."
+    },
+    {
+      "id": "aeon:character.sergei-ivanovich",
+      "type": "Character",
+      "name": "Sergei Ivanovich",
+      "affiliatedWith": "aeon:bloc.ec",
+      "description": "Weltbau-Perspektive: Eurasian Concord. Konditionierter Soldat unter DOMINION-Militärlogik. Verdeutlicht permanente Mobilisierung und Kontrolle durch Kraft. Verhältnis zur Gesamthandlung noch offen."
+    }
+  ]
+}

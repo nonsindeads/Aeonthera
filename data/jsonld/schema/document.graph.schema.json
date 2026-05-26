@@ -78,6 +78,15 @@
           },
           "hasOperationName": {
             "type": "string"
+          },
+          "designation": {
+            "type": "string"
+          },
+          "chosenBy": {
+            "type": "string"
+          },
+          "firstRevealedIn": {
+            "type": "string"
           }
         },
         "additionalProperties": false

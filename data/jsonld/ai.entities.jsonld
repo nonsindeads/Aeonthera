@@ -1,9 +1,9 @@
 {
   "@context": "context.core.jsonld",
   "meta": {
-    "version": "1.0.0",
-    "date": "2026-01-07",
-    "changeReason": "Initial canon seed: sovereign AIs + AXIOM naming."
+    "version": "1.1.0",
+    "date": "2026-05-26",
+    "changeReason": "AXIOM: Ziel 'Welt retten' als Working-Premise ergänzt; Verbindung zu den 1000 Auserwählten bestätigt."
   },
   "@graph": [
     {
@@ -33,7 +33,7 @@
       "name": "AXIOM",
       "hasOperationName": "Oblivion Protocol",
       "unknownToAtStart": "aeon:ai.orion",
-      "description": "Unknown AI outside the initial triad; initially not recognized as a peer actor."
+      "description": "Unknown AI outside the initial triad; initially not recognized as a peer actor. Selected one thousand humans across all blocs. Working premise: AXIOM intends to save the world — method and end goal still undefined. Acts only after humans became systemically irrelevant."
     }
   ]
 }

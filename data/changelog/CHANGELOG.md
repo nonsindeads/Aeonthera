@@ -1,5 +1,21 @@
 # Aeonthera – Changelog
 
+## [0.4.0] – 2026-05-26
+### Added
+- context.core.jsonld + schemas: `firstRevealedIn` property (chapter-gate für Reader-Website)
+- data/progression/schema/character-state.schema.json: LitRPG-Progressionsschema (stats, abilities, skills, inventory, equipment, statusEffects)
+- data/progression/david.json: David — Initialzustand nach Kapitel 1 (level 0, kein System aktiv)
+- tools/validate-jsonld.js: Progression-Validator erweitert (validiert progression/*.json gegen character-state-Schema)
+
+## [0.3.0] – 2026-05-26
+### Added
+- context.core.jsonld: `Character` type, `designation` und `chosenBy` properties
+- context.core.schema.json: Schema-Abdeckung für neue Character-Properties
+- document.graph.schema.json: `designation` und `chosenBy` in @graph items
+- characters.jsonld: Initiale Charakter-Kanon-Einträge — David, Mei Ling (designation 586), Sergei Ivanovich, Unnamed MicroArc 1 Protagonist
+- work/microarcs/microarc-01/: Index + Kapitel 1 (Awakening)
+- work/microarcs/microarc-02/: Index + Prolog (Three Worlds)
+
 ## [0.2.0] – 2026-05-26
 ### Fixed
 - entity.base.schema.json: $id corrected (synthera.io → aeonthera.com), hasName/hasDescription → name/description

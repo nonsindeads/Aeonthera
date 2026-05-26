@@ -36,6 +36,10 @@
         "timeOffsetYearsMax",
         "hasSystemName",
         "hasOperationName",
+        "Character",
+        "designation",
+        "chosenBy",
+        "firstRevealedIn",
         "meta",
         "version",
         "date",
@@ -195,6 +199,28 @@
         },
         "hasOperationName": {
           "type": "string"
+        },
+        "Character": {
+          "type": "string"
+        },
+        "firstRevealedIn": {
+          "type": "string"
+        },
+        "designation": {
+          "type": "string"
+        },
+        "chosenBy": {
+          "type": "object",
+          "required": ["@id", "@type"],
+          "properties": {
+            "@id": {
+              "type": "string"
+            },
+            "@type": {
+              "const": "@id"
+            }
+          },
+          "additionalProperties": false
         },
         "meta": {
           "type": "string"

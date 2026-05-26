@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aeonthera.com/schema/character-state.json",
+  "title": "Aeonthera Character State",
+  "description": "LitRPG progression snapshot for a character at a given story point.",
+  "type": "object",
+  "required": ["characterId", "states"],
+  "additionalProperties": false,
+  "properties": {
+    "characterId": { "type": "string" },
+    "states": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/state" }
+    }
+  },
+  "$defs": {
+    "state": {
+      "type": "object",
+      "required": ["chapter", "level"],
+      "additionalProperties": false,
+      "properties": {
+        "chapter": {
+          "type": "string",
+          "description": "Story reference: aeon:microarc.<slug>#ch<N> or aeon:arc.<slug>#ch<N>"
+        },
+        "level": { "type": "integer", "minimum": 0 },
+        "experience": { "type": "integer", "minimum": 0 },
+        "title": { "type": ["string", "null"], "description": "Character title at this point, e.g. 'Chosen'." },
+        "stats": { "$ref": "#/$defs/stats" },
+        "abilities": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ability" }
+        },
+        "skills": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/skill" }
+        },
+        "inventory": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/item" }
+        },
+        "equipment": { "$ref": "#/$defs/equipment" },
+        "statusEffects": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    "stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "health":        { "type": "integer" },
+        "maxHealth":     { "type": "integer" },
+        "mana":          { "type": "integer" },
+        "maxMana":       { "type": "integer" },
+        "strength":      { "type": "integer" },
+        "agility":       { "type": "integer" },
+        "endurance":     { "type": "integer" },
+        "intelligence":  { "type": "integer" },
+        "perception":    { "type": "integer" },
+        "willpower":     { "type": "integer" },
+        "charisma":      { "type": "integer" }
+      }
+    },
+    "ability": {
+      "type": "object",
+      "required": ["id", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "id":          { "type": "string" },
+        "name":        { "type": "string" },
+        "rank":        { "type": "string" },
+        "description": { "type": "string" },
+        "unlockedIn":  { "type": "string" }
+      }
+    },
+    "skill": {
+      "type": "object",
+      "required": ["id", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "id":          { "type": "string" },
+        "name":        { "type": "string" },
+        "level":       { "type": "integer" },
+        "description": { "type": "string" },
+        "unlockedIn":  { "type": "string" }
+      }
+    },
+    "item": {
+      "type": "object",
+      "required": ["id", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "id":          { "type": "string" },
+        "name":        { "type": "string" },
+        "quantity":    { "type": "integer" },
+        "rarity":      { "type": "string" },
+        "description": { "type": "string" }
+      }
+    },
+    "equipment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "head":       { "$ref": "#/$defs/equippedItem" },
+        "chest":      { "$ref": "#/$defs/equippedItem" },
+        "hands":      { "$ref": "#/$defs/equippedItem" },
+        "legs":       { "$ref": "#/$defs/equippedItem" },
+        "feet":       { "$ref": "#/$defs/equippedItem" },
+        "weaponMain": { "$ref": "#/$defs/equippedItem" },
+        "weaponOff":  { "$ref": "#/$defs/equippedItem" },
+        "accessory":  {
+          "type": "array",
+          "items": { "$ref": "#/$defs/equippedItem" }
+        }
+      }
+    },
+    "equippedItem": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "required": ["id", "name"],
+          "additionalProperties": false,
+          "properties": {
+            "id":     { "type": "string" },
+            "name":   { "type": "string" },
+            "rarity": { "type": "string" }
+          }
+        }
+      ]
+    }
+  }
+}

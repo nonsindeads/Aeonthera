@@ -35,6 +35,11 @@
     "hasSystemName": "aeon:hasSystemName",
     "hasOperationName": "aeon:hasOperationName",
 
+    "Character": "aeon:Character",
+    "designation": "aeon:designation",
+    "chosenBy": { "@id": "aeon:chosenBy", "@type": "@id" },
+    "firstRevealedIn": "aeon:firstRevealedIn",
+
     "meta": "aeon:meta",
     "version": "aeon:version",
     "date": "aeon:date",
