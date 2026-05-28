@@ -1,9 +1,9 @@
 {
   "@context": "context.core.jsonld",
   "meta": {
-    "version": "1.1.0",
+    "version": "1.2.1",
     "date": "2026-05-26",
-    "changeReason": "Protagonist-MA1 mit David zusammengeführt; David als einer der Tausend Auserwählten bestätigt."
+    "changeReason": "Add Mara as David's wife name (introduced in ch06)."
   },
   "@graph": [
     {
@@ -11,7 +11,8 @@
       "type": "Character",
       "name": "David",
       "chosenBy": "aeon:ai.axiom",
-      "description": "Hauptprotagonist. Männlich, ehem. Deutschland, kein expliziter Block-Bezug. Familie vorhanden, pragmatisch, glaubt zu Beginn noch Zeit zu haben. Erlebt AXIOMs Schwarm-Selektion direkt (MicroArc 1); ist einer der tausend Auserwählten."
+      "spouse": "Mara",
+      "description": "Former German national living in the DACH Grauzone — ungoverned territory where a country used to be. Technically skilled, pragmatic, cautious. Has a family: wife Mara and one child (unnamed). At the start of the story he believes he still has time. AXIOM selected him from a global pool of one thousand. He wakes in a sealed cell with no memory of how he arrived. His initial response is not panic — it is careful, quiet observation."
     },
     {
       "id": "aeon:character.mei-ling",
@@ -19,14 +20,14 @@
       "name": "Mei Ling",
       "designation": "586",
       "affiliatedWith": "aeon:bloc.new-china",
-      "description": "Weltbau-Perspektive: New China. Designation 586, tägliche MANDATE-Compliance-Scans via CIU. Verdeutlicht das Leben unter totaler Regulierung. Verhältnis zur Gesamthandlung noch offen."
+      "description": "Lives in Residential Sector 14-G, New China. Designation 586 within MANDATE's compliance grid. Doors unlock at 06:00. The CIU is collected at the door. Scan stations at every junction. She moves through this world efficiently and without friction. What she thinks about it is, for now, her own — one of the few things that is."
     },
     {
       "id": "aeon:character.sergei-ivanovich",
       "type": "Character",
       "name": "Sergei Ivanovich",
       "affiliatedWith": "aeon:bloc.ec",
-      "description": "Weltbau-Perspektive: Eurasian Concord. Konditionierter Soldat unter DOMINION-Militärlogik. Verdeutlicht permanente Mobilisierung und Kontrolle durch Kraft. Verhältnis zur Gesamthandlung noch offen."
+      "description": "Stationed at Barracks Complex 7, Eurasian Concord. A DOMINION soldier. Has been in the system long enough that the conditioning is indistinguishable from character. Wakes before the morning horn. Identification check. Correct posture. His body has been shaped into an instrument of permanent readiness — and he has not thought about whether that was a choice in a long time."
     }
   ]
 }

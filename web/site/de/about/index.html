@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projekt · Aeonthera</title>
+  <meta name="description" content="Über Aeonthera — Kanon, Story, Web. Drei Ebenen, klare Trennung.">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/base.css?v=20260526-i18n-contrast">
+  <link rel="alternate" hreflang="en" href="/about/">
+  <link rel="alternate" hreflang="de" href="/de/about/">
+  <meta name="theme-color" content="#0a0a0f">
+  
+</head>
+<body>
+  <nav class="site-nav">
+    <a href="/de/" class="brand" aria-label="Aeonthera home">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <!-- Three-bloc open triangle: ORION (top), MANDATE (bottom-right), DOMINION (bottom-left).
+       Not closed — the world is not in equilibrium. -->
+  <g stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+    <line x1="32" y1="12" x2="52" y2="46"/>
+    <line x1="52" y1="46" x2="12" y2="46"/>
+    <line x1="12" y1="46" x2="32" y2="12"/>
+  </g>
+  <!-- Three bloc nodes -->
+  <circle cx="32" cy="12" r="2.6" fill="currentColor"/>
+  <circle cx="52" cy="46" r="2.6" fill="currentColor"/>
+  <circle cx="12" cy="46" r="2.6" fill="currentColor"/>
+  <!-- Center point: the Chosen / humanity inside the triad -->
+  <circle cx="32" cy="36" r="1.6" fill="currentColor" opacity="0.55"/>
+  <!-- AXIOM: outside arc, top-right, not part of the triad -->
+  <path d="M 56 18 A 9 9 0 0 1 60 27" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+  <circle cx="58" cy="14" r="1.4" fill="currentColor"/>
+</svg>
+
+      <span class="brand-name">AEONTHERA<span class="brand-ver">v0.6.0</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="/de/"           class="">Start</a>
+      <a href="/de/wiki/"      class="">Wiki</a>
+      <a href="/de/reader/"    class="">Lesen</a>
+      <a href="/de/companion/" class="">Karte</a>
+      <a href="/de/timeline/"  class="">Zeitlinie</a>
+      <a href="/de/about/"     class="active">Projekt</a>
+      <span class="lang-switch">
+        <a href="/about/" class="">EN</a>
+        <span>/</span>
+        <a href="/de/about/" class="active-lang">DE</a>
+      </span>
+    </div>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="eyebrow">Projekt</div>
+        <h1>Das Projekt</h1>
+        <p class="lead">Aeonthera ist ein strukturiertes Worldbuilding- und Veröffentlichungsprojekt. Die fiktionale Welt lebt als Single Source of Truth, getrennt von Story-Entwürfen und der Website, die beides sichtbar macht.</p>
+      </div>
+    </header>
+
+    <section>
+      <div class="wrap-narrow">
+        <div class="eyebrow">Architektur</div>
+        <h2>Drei Ebenen, klare Trennung</h2>
+        <p><strong>Kanon</strong> — JSON-LD-Dokumente unter data/. Jede Entität hat eine stabile ID (aeon:&lt;type&gt;.&lt;slug&gt;). Schema-validiert, versioniert und änderbar nachvollziehbar (aktuell v0.6.0).</p>
+        <p><strong>Story</strong> — Manuskripte und Entwürfe unter work/. Sie referenzieren Kanon-Entitäten nur per ID. Neue Fakten entstehen nicht direkt in Story-Dateien.</p>
+        <p><strong>Web</strong> — Diese Website liest den Kanon, rendert Wiki und Reader und betreibt die Companion-Karte. Sie fügt keine eigenen Fakten hinzu.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap-narrow">
+        <div class="eyebrow">Genre &amp; Ton</div>
+        <h2>Post-Cyberpunk Progression Sci-Fi</h2>
+        <p>Slow Burn. Die Welt ist nach dem Zusammenbruch überbestimmt: Drei souveräne KIs führen drei Blöcke, Überwachung ist total und normalisiert, Eskalation ist Dauerzustand. Die Handlung beginnt, nachdem die Menschheit bereits verloren hat.</p>
+        <p>LitRPG-Elemente: Die Auserwählten tragen ein Interface, Level und Fähigkeiten. Das System ist real, meist schweigend, gelegentlich instruktiv. Es ist kein Spiel.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap-narrow">
+        <div class="eyebrow">Status</div>
+        <h2>Bootstrap-Phase</h2>
+        <p>Kanon v0.6.0 · 46 Entitäten · aktualisiert 2026-05-26.</p>
+        <p>Der Reader bleibt leer, bis Kapitel veröffentlicht sind. Wiki und Companion-Karte spiegeln bereits den aktuellen Kanon.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap-narrow">
+        <div class="eyebrow">Arbeitsweise</div>
+        <h2>Wer schreibt was</h2>
+        <p><strong>Autor</strong> — Ideen, Story-Impulse, Richtung, finale Prüfung und Veröffentlichung.</p>
+        <p><strong>Claude</strong> — Verfeinerung, Kanonpflege, Dokumentation, Briefings und Review.</p>
+        <p><strong>Codex</strong> — erstellt Kapitelentwürfe aus strukturierten Briefings. Schreibt nie direkt in den Kanon.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      Aeonthera Kanon · v0.6.0 · bootstrap
+       · Aktualisiert 2026-05-26
+    </div>
+    <div class="right">
+      <a href="/de/about/">Projekt</a> ·
+      <a href="https://github.com/" rel="noopener">Quelle</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,9 +1,9 @@
 {
   "@context": "context.core.jsonld",
   "meta": {
-    "version": "1.0.0",
+    "version": "1.1.0",
     "date": "2026-05-26",
-    "changeReason": "Initial specific places: David's unnamed city, New China compliance sector, EC barracks town. Placeholder names until canon names are defined."
+    "changeReason": "Add AXIOM facility and assembly chamber (introduced ch03-ch06)."
   },
   "@graph": [
     {
@@ -47,11 +47,31 @@
       "type": "Settlement",
       "name": "Cell — Unknown Location",
       "placeType": "facility",
+      "partOf": "aeon:location.axiom-facility",
       "coordinatesLat": 47.5,
       "coordinatesLng": 10.5,
       "mapColor": "#444466",
       "firstRevealedIn": "aeon:microarc.awakening#ch01",
       "description": "A sealed cell with no visible doors, no windows, no markings. Sourceless light. Metal surface. David wakes here after AXIOM's selection. Location unknown — coordinates shown are approximate to DACH region but unverified. May not be in DACH at all."
+    },
+    {
+      "id": "aeon:location.axiom-facility",
+      "type": "Settlement",
+      "name": "AXIOM Facility — Unknown",
+      "placeType": "facility",
+      "mapColor": "#444466",
+      "firstRevealedIn": "aeon:microarc.awakening#ch03",
+      "description": "A sealed facility of unknown location and origin. Grid of corridors with cells that open without visible mechanism — no seams, no hinges, no marks. Walls simply cease to be walls. Sourceless diffuse light. No smells, no temperature variation, no evidence of manufacture or maintenance. Corridors converge on at least one large assembly chamber. AXIOM communicates directly behind subjects' visual fields — not on surfaces. Apparent purpose: housing of the thousand selected humans after transport."
+    },
+    {
+      "id": "aeon:location.axiom-assembly-chamber",
+      "type": "Settlement",
+      "name": "Assembly Chamber — AXIOM Facility",
+      "placeType": "facility",
+      "partOf": "aeon:location.axiom-facility",
+      "mapColor": "#444466",
+      "firstRevealedIn": "aeon:microarc.awakening#ch05",
+      "description": "Large sealed chamber within the AXIOM facility. Several corridors feed into it at uneven intervals. No windows, no visible exits, no fixtures. Storage crates appeared without explanation and contained thermal cloths, water packets, mineral salts. Here AXIOM delivered the first collective message to all assembled subjects: [One thousand selected. Purpose: Oblivion Protocol. Await assignment.] Capacity witnessed: ~30-50 people at time of first reveal. Presumed to accommodate far more."
     }
   ]
 }

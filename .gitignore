@@ -6,3 +6,7 @@ package-lock.json
 # Story-Texte bleiben privat — nicht in öffentlichem Canon-Repo
 work/
 private/
+
+# Generierte Kapitel-HTMLs — Inhalt aus work/, darf nicht öffentlich ins Repo
+web/site/reader/ch-*/
+web/site/de/reader/ch-*/

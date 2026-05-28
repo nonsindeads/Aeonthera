@@ -72,9 +72,10 @@ export function groupByType(canon) {
 }
 
 // Generate a relative URL for an entity's wiki page
-export function entityUrl(id) {
+export function entityUrl(id, lang = 'en') {
   if (!id) return '#';
-  return `/wiki/${id.replace(/^aeon:/, '').replace(/[.#]/g, '-')}/`;
+  const prefix = lang === 'de' ? '/de' : '';
+  return `${prefix}/wiki/${id.replace(/^aeon:/, '').replace(/[.#]/g, '-')}/`;
 }
 
 // Generate filesystem-friendly slug for an entity
@@ -93,8 +94,18 @@ const TYPE_LABELS = {
   Event: 'Event',
   TimelineMarker: 'Timeline Marker',
 };
-export function typeLabel(t) {
-  return TYPE_LABELS[t] || t;
+const TYPE_LABELS_DE = {
+  SovereignState: 'Souveräner Staat',
+  PoliticalBloc: 'Politischer Block',
+  ArtificialIntelligence: 'Souveräne KI',
+  Location: 'Region',
+  Settlement: 'Siedlung',
+  Character: 'Charakter',
+  Event: 'Ereignis',
+  TimelineMarker: 'Zeitmarker',
+};
+export function typeLabel(t, lang = 'en') {
+  return (lang === 'de' ? TYPE_LABELS_DE[t] : TYPE_LABELS[t]) || t;
 }
 
 // Human label for a control status
@@ -108,8 +119,18 @@ const STATUS_LABELS = {
   'military-compound': 'Military Compound',
   'small-city': 'Small City',
 };
-export function statusLabel(s) {
-  return STATUS_LABELS[s] || s || '—';
+const STATUS_LABELS_DE = {
+  'bloc-territory': 'Blockgebiet',
+  'ungoverned': 'Ungesteuert',
+  'contested': 'Umkämpft',
+  'collapsed': 'Kollabiert',
+  'facility': 'Anlage',
+  'residential-sector': 'Wohnsektor',
+  'military-compound': 'Militärkomplex',
+  'small-city': 'Kleinstadt',
+};
+export function statusLabel(s, lang = 'en') {
+  return (lang === 'de' ? STATUS_LABELS_DE[s] : STATUS_LABELS[s]) || s || '—';
 }
 
 // Badge CSS class for a control status

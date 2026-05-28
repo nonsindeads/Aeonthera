@@ -4,7 +4,8 @@
 //   web/site/
 //     index.html              ← landing
 //     about/index.html        ← about
-//     reader/index.html       ← reader stub
+//     reader/index.html       ← chapter list
+//     reader/<slug>/index.html← individual chapter pages
 //     companion/index.html    ← map + progression
 //     wiki/index.html         ← canon browser
 //     wiki/<slug>/index.html  ← one page per canon entity
@@ -17,14 +18,18 @@ import { mkdir, writeFile, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadCanon, entitySlug } from './lib/canon.mjs';
+import { loadChapters } from './lib/chapters.mjs';
 import { landing } from './templates/landing.mjs';
 import { about } from './templates/about.mjs';
-import { reader } from './templates/reader.mjs';
+import { reader, readerChapter } from './templates/reader.mjs';
 import { companion } from './templates/companion.mjs';
 import { wikiIndex, wikiEntity } from './templates/wiki.mjs';
+import { timeline } from './templates/timeline.mjs';
+import { langPath } from './lib/i18n.mjs';
 
-const root = path.resolve(fileURLToPath(import.meta.url), '../..');
+const root    = path.resolve(fileURLToPath(import.meta.url), '../..');
 const dataDir = path.resolve(root, '..', 'data');
+const workDir = path.resolve(root, '..', 'work');
 const siteDir = path.join(root, 'site');
 
 async function writePage(relPath, html) {
@@ -34,22 +39,53 @@ async function writePage(relPath, html) {
   return full;
 }
 
+function redirectPage(target, title = 'Redirect', lang = 'en') {
+  return `<!DOCTYPE html>
+<html lang="${lang}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="refresh" content="0; url=${target}">
+  <link rel="canonical" href="${target}">
+  <title>${title}</title>
+</head>
+<body>
+  <p><a href="${target}">${lang === 'de' ? 'Weiter zu' : 'Continue to'} ${target}</a></p>
+</body>
+</html>
+`;
+}
+
 async function main() {
   const t0 = Date.now();
   console.log('▸ Loading canon from', path.relative(process.cwd(), dataDir));
   const canon = await loadCanon(dataDir);
   console.log(`  ${canon.entities.size} entities · v${canon.version.version} (${canon.version.status})`);
 
-  // Clean wiki output — it is fully regenerated
-  await rm(path.join(siteDir, 'wiki'), { recursive: true, force: true });
+  console.log('▸ Loading chapters from', path.relative(process.cwd(), workDir));
+  const microarc = await loadChapters(workDir);
+  console.log(`  ${microarc.chapters.length} chapters · ${microarc.arcTitle}`);
+
+  // Clean regenerated output dirs
+  await rm(path.join(siteDir, 'wiki'),    { recursive: true, force: true });
+  await rm(path.join(siteDir, 'de', 'wiki'), { recursive: true, force: true });
 
   // Static pages
   const pages = [
-    ['',           landing(canon)],
-    ['about',      about(canon)],
-    ['reader',     reader(canon)],
-    ['companion',  companion(canon)],
-    ['wiki',       wikiIndex(canon)],
+    ['',             landing(canon, { lang: 'en' })],
+    ['about',        about(canon, { lang: 'en' })],
+    ['reader',       reader(canon, microarc, { lang: 'en' })],
+    ['companion',    companion(canon, { lang: 'en' })],
+    ['map',          redirectPage('/companion/', 'Aeonthera Map', 'en')],
+    ['wiki',         wikiIndex(canon, { lang: 'en' })],
+    ['timeline',     timeline(canon, microarc, { lang: 'en' })],
+    ['de',           landing(canon, { lang: 'de' })],
+    ['de/about',     about(canon, { lang: 'de' })],
+    ['de/reader',    reader(canon, microarc, { lang: 'de' })],
+    ['de/companion', companion(canon, { lang: 'de' })],
+    ['de/map',       redirectPage(langPath('/companion/', 'de'), 'Aeonthera Karte', 'de')],
+    ['de/wiki',      wikiIndex(canon, { lang: 'de' })],
+    ['de/timeline',  timeline(canon, microarc, { lang: 'de' })],
   ];
 
   for (const [p, html] of pages) {
@@ -57,26 +93,46 @@ async function main() {
     console.log('  wrote', path.relative(root, f));
   }
 
-  // One page per entity
+  // Individual chapter pages (EN + DE)
+  let chapterCount = 0;
+  for (let i = 0; i < microarc.chapters.length; i++) {
+    const ch   = microarc.chapters[i];
+    const prev = i > 0 ? microarc.chapters[i - 1] : null;
+    const next = i < microarc.chapters.length - 1 ? microarc.chapters[i + 1] : null;
+
+    await writePage(
+      path.join('reader', ch.slug),
+      readerChapter(canon, microarc, ch, { lang: 'en', prev, next })
+    );
+    await writePage(
+      path.join('de', 'reader', ch.slug),
+      readerChapter(canon, microarc, ch, { lang: 'de', prev, next })
+    );
+    chapterCount += 2;
+  }
+  if (chapterCount) console.log(`  wrote ${chapterCount} chapter pages`);
+
+  // One page per entity (wiki)
   let entityCount = 0;
   for (const node of canon.entities.values()) {
     const slug = entitySlug(node.id);
-    await writePage(path.join('wiki', slug), wikiEntity(canon, node));
-    entityCount++;
+    await writePage(path.join('wiki', slug),       wikiEntity(canon, node, { lang: 'en' }));
+    await writePage(path.join('de', 'wiki', slug), wikiEntity(canon, node, { lang: 'de' }));
+    entityCount += 2;
   }
   console.log(`  wrote ${entityCount} entity pages`);
 
   // Map runtime data (slim JSON — only the fields the map needs)
-  const places = [...canon.entities.values()].filter(e => e.type === 'Settlement');
-  const regions = [...canon.entities.values()].filter(e => e.type === 'Location');
-  const blocs = [...canon.entities.values()].filter(e => e.type === 'PoliticalBloc' || e.type === 'SovereignState');
-  const ais = [...canon.entities.values()].filter(e => e.type === 'ArtificialIntelligence');
+  const places     = [...canon.entities.values()].filter(e => e.type === 'Settlement');
+  const regions    = [...canon.entities.values()].filter(e => e.type === 'Location');
+  const blocs      = [...canon.entities.values()].filter(e => e.type === 'PoliticalBloc' || e.type === 'SovereignState');
+  const ais        = [...canon.entities.values()].filter(e => e.type === 'ArtificialIntelligence');
   const characters = [...canon.entities.values()].filter(e => e.type === 'Character');
 
   const canonExport = {
     version: canon.version,
     blocs: blocs.map(b => ({ id: b.id, name: b.name, abbreviation: b.abbreviation, description: b.description })),
-    ais: ais.map(a => ({ id: a.id, name: a.name, affiliatedWith: a.affiliatedWith, description: a.description })),
+    ais:   ais.map(a => ({ id: a.id, name: a.name, affiliatedWith: a.affiliatedWith, description: a.description })),
     regions: regions.map(r => ({
       id: r.id, name: r.name, controlledBy: r.controlledBy || null,
       controlStatus: r.controlStatus, lat: r.coordinatesLat, lng: r.coordinatesLng,
@@ -97,10 +153,6 @@ async function main() {
         states: prog ? (prog.states || []) : [],
       };
     }),
-    // Bloc → ORION/MANDATE/DOMINION → country mapping for choropleth.
-    // Natural Earth countries-110m uses ISO-3166 numeric IDs. The mapping
-    // below assigns countries to blocs based on canon prose. Edge-cases
-    // (DACH, India, etc.) are listed separately.
     countryBlocs: COUNTRY_BLOCS,
   };
 
@@ -114,8 +166,6 @@ async function main() {
 
 // ────────────────────────────────────────────────────────────────────────────
 // Country → bloc/status mapping. ISO-3166 numeric (matches countries-110m.json).
-// Values are bloc IDs ("aeon:bloc.*") or status strings ("ungoverned",
-// "contested", "collapsed"). Reflects canon descriptions of T+10-15.
 // ────────────────────────────────────────────────────────────────────────────
 const COUNTRY_BLOCS = {
   // ORION / USA Bloc
@@ -144,7 +194,7 @@ const COUNTRY_BLOCS = {
   // MANDATE / New China
   '156': 'aeon:bloc.new-china', // China
   '158': 'aeon:bloc.new-china', // Taiwan
-  '344': 'aeon:bloc.new-china', // Hong Kong (NE rolls into 156 usually, kept for safety)
+  '344': 'aeon:bloc.new-china', // Hong Kong
   '704': 'aeon:bloc.new-china', // Vietnam
   '764': 'aeon:bloc.new-china', // Thailand
   '104': 'aeon:bloc.new-china', // Myanmar
@@ -165,7 +215,7 @@ const COUNTRY_BLOCS = {
   '860': 'aeon:bloc.ec', // Uzbekistan
   '496': 'aeon:bloc.ec', // Mongolia
   '408': 'aeon:bloc.ec', // North Korea
-  '410': 'aeon:bloc.ec', // South Korea (forced reunification per canon)
+  '410': 'aeon:bloc.ec', // South Korea
 
   // Ungoverned — DACH Grauzone
   '276': 'ungoverned', // Germany
@@ -181,48 +231,21 @@ const COUNTRY_BLOCS = {
   '144': 'ungoverned', // Sri Lanka
 
   // Contested — Eastern Europe
-  '616': 'contested', // Poland
-  '203': 'contested', // Czechia
-  '703': 'contested', // Slovakia
-  '348': 'contested', // Hungary
-  '642': 'contested', // Romania
-  '100': 'contested', // Bulgaria
-  '233': 'contested', // Estonia
-  '428': 'contested', // Latvia
-  '440': 'contested', // Lithuania
-  '498': 'contested', // Moldova
-  '804': 'contested', // Ukraine
-  '688': 'contested', // Serbia
-  '191': 'contested', // Croatia
-  '705': 'contested', // Slovenia
-  '070': 'contested', // Bosnia and Herzegovina
-  '807': 'contested', // North Macedonia
-  '008': 'contested', // Albania
-  '499': 'contested', // Montenegro
-  '051': 'contested', // Armenia
-  '031': 'contested', // Azerbaijan
-  '268': 'contested', // Georgia
+  '616': 'contested', '203': 'contested', '703': 'contested', '348': 'contested',
+  '642': 'contested', '100': 'contested', '233': 'contested', '428': 'contested',
+  '440': 'contested', '498': 'contested', '804': 'contested', '688': 'contested',
+  '191': 'contested', '705': 'contested', '070': 'contested', '807': 'contested',
+  '008': 'contested', '499': 'contested', '051': 'contested', '031': 'contested',
+  '268': 'contested',
 
   // Contested — Middle East
-  '364': 'contested', // Iran
-  '368': 'contested', // Iraq
-  '760': 'contested', // Syria
-  '792': 'contested', // Turkey
-  '376': 'contested', // Israel
-  '275': 'contested', // Palestine
-  '400': 'contested', // Jordan
-  '422': 'contested', // Lebanon
-  '682': 'contested', // Saudi Arabia
-  '784': 'contested', // United Arab Emirates
-  '414': 'contested', // Kuwait
-  '634': 'contested', // Qatar
-  '048': 'contested', // Bahrain
-  '512': 'contested', // Oman
-  '887': 'contested', // Yemen
-  '004': 'contested', // Afghanistan
-  '586': 'contested', // Pakistan
+  '364': 'contested', '368': 'contested', '760': 'contested', '792': 'contested',
+  '376': 'contested', '275': 'contested', '400': 'contested', '422': 'contested',
+  '682': 'contested', '784': 'contested', '414': 'contested', '634': 'contested',
+  '048': 'contested', '512': 'contested', '887': 'contested', '004': 'contested',
+  '586': 'contested',
 
-  // South America — partial ORION south, contested centre, ungoverned Amazon
+  // South America
   '076': 'contested',     // Brazil
   '032': 'aeon:bloc.usa', // Argentina
   '152': 'aeon:bloc.usa', // Chile
@@ -236,7 +259,7 @@ const COUNTRY_BLOCS = {
   '328': 'ungoverned',    // Guyana
   '740': 'ungoverned',    // Suriname
 
-  // Africa — collapsed, automated extraction
+  // Africa — collapsed
   '012': 'collapsed', '434': 'collapsed', '788': 'collapsed', '504': 'collapsed', '729': 'collapsed',
   '818': 'collapsed', '728': 'collapsed', '231': 'collapsed', '262': 'collapsed', '232': 'collapsed',
   '404': 'collapsed', '834': 'collapsed', '800': 'collapsed', '646': 'collapsed', '180': 'collapsed',
@@ -244,10 +267,10 @@ const COUNTRY_BLOCS = {
   '710': 'collapsed', '516': 'collapsed', '072': 'collapsed', '748': 'collapsed', '266': 'collapsed',
   '226': 'collapsed', '120': 'collapsed', '140': 'collapsed', '148': 'collapsed', '736': 'collapsed',
   '562': 'collapsed', '854': 'collapsed', '384': 'collapsed', '430': 'collapsed', '694': 'collapsed',
-  '288': 'collapsed', '270': 'collapsed', '624': 'collapsed', '466': 'collapsed', '562': 'collapsed',
+  '288': 'collapsed', '270': 'collapsed', '624': 'collapsed', '466': 'collapsed',
   '478': 'collapsed', '212': 'collapsed', '768': 'collapsed', '204': 'collapsed', '566': 'collapsed',
 
-  // Central America — quietly under USA logistics
+  // Central America
   '320': 'aeon:bloc.usa', '340': 'aeon:bloc.usa', '188': 'aeon:bloc.usa', '222': 'aeon:bloc.usa',
   '558': 'aeon:bloc.usa', '591': 'aeon:bloc.usa', '084': 'aeon:bloc.usa',
 };

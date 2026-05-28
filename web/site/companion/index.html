@@ -6,13 +6,15 @@
   <title>Companion · Aeonthera</title>
   <meta name="description" content="World map of the Aeonthera blocs, regions, settlements and character positions.">
   <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
-  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/base.css?v=20260526-i18n-contrast">
+  <link rel="alternate" hreflang="en" href="/companion/">
+  <link rel="alternate" hreflang="de" href="/de/companion/">
   <meta name="theme-color" content="#0a0a0f">
-  <link rel="stylesheet" href="/assets/css/companion.css">
+  <link rel="stylesheet" href="/assets/css/companion.css?v=20260526-i18n-contrast">
 <link rel="preload" as="fetch" href="/assets/data/canon.json" crossorigin>
 <link rel="preload" as="fetch" href="/assets/data/countries-110m.json" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js" defer></script>
-<script type="module" src="/assets/js/map.js"></script>
+<script type="module" src="/assets/js/map.js?v=20260526-map-story-clean"></script>
 </head>
 <body class="body-companion">
   <nav class="site-nav">
@@ -43,7 +45,13 @@
       <a href="/wiki/"      class="">Wiki</a>
       <a href="/reader/"    class="">Reader</a>
       <a href="/companion/" class="active">Companion</a>
+      <a href="/timeline/"  class="">Timeline</a>
       <a href="/about/"     class="">About</a>
+      <span class="lang-switch">
+        <a href="/companion/" class="active-lang">EN</a>
+        <span>/</span>
+        <a href="/de/companion/" class="">DE</a>
+      </span>
     </div>
   </nav>
 
@@ -65,9 +73,11 @@
         <div class="tb-group">
           <span class="tb-label">Show</span>
           <button class="tb active" data-layer="countries">Borders</button>
-          <button class="tb active" data-layer="regions">Regions</button>
+          <button class="tb active" data-layer="regions">Story Areas</button>
+          <button class="tb" data-layer="regionDetails">Details</button>
           <button class="tb active" data-layer="places">Places</button>
           <button class="tb active" data-layer="chars">Characters</button>
+          <button class="tb" data-layer="countryNames">Countries</button>
         </div>
       </aside>
 
@@ -79,21 +89,27 @@
                 <line x1="0" y1="0" x2="0" y2="6" stroke="#3a2a10" stroke-width="1.5"/>
               </pattern>
             </defs>
-            <g id="g-graticule"></g>
-            <g id="g-countries"></g>
-            <g id="g-regions"></g>
-            <g id="g-places"></g>
-            <g id="g-chars"></g>
+            <g id="g-viewport">
+              <g id="g-graticule"></g>
+              <g id="g-countries"></g>
+              <g id="g-country-names"></g>
+              <g id="g-regions"></g>
+              <g id="g-places"></g>
+              <g id="g-chars"></g>
+            </g>
           </svg>
+          <div class="map-zoom-controls">
+            <button class="map-zoom-btn" id="zoom-in" title="Zoom in">+</button>
+            <button class="map-zoom-btn" id="zoom-out" title="Zoom out">−</button>
+            <button class="map-zoom-btn" id="zoom-reset" title="Reset view">⌂</button>
+          </div>
           <div class="map-legend">
-            <div class="leg-row"><span class="dot" style="background:#2a4d8f"></span>ORION · USA bloc</div>
-            <div class="leg-row"><span class="dot" style="background:#b5352a"></span>MANDATE · New China</div>
-            <div class="leg-row"><span class="dot" style="background:#8b2020"></span>DOMINION · Eurasian Concord</div>
-            <div class="leg-row"><span class="dot" style="background:#8b7355"></span>Grauzone</div>
-            <div class="leg-row"><span class="dot" style="background:#6b5b45"></span>Contested</div>
-            <div class="leg-row"><span class="dot" style="background:#5a5040"></span>Collapsed</div>
-            <div class="leg-row"><span class="dot dot-ring"></span>Specific place</div>
-            <div class="leg-row"><span class="diamond"></span>Character</div>
+            <div class="leg-row"><span class="dot" style="background:#2a4d8f"></span>ORION</div>
+            <div class="leg-row"><span class="dot" style="background:#b5352a"></span>MANDATE</div>
+            <div class="leg-row"><span class="dot" style="background:#8b2020"></span>DOMINION</div>
+            <div class="leg-row"><span class="dot dot-hatch"></span>Greyzone core</div>
+            <div class="leg-row"><span class="dot dot-ring"></span>Place / Region marker</div>
+            <div class="leg-row"><span class="diamond"></span>Characters</div>
           </div>
         </div>
 
@@ -102,7 +118,7 @@
             <div class="panel-title">Info</div>
             <p>Click a country, region, place or character to see details.</p>
             <p class="mt-1">Use the chapter selector to track positions through the story. Borders show the present-day political map (T+10-15), with bloc colouring overlaid on Natural Earth country outlines.</p>
-            <p class="mt-2 muted" style="font-size:.7rem">Canon v0.6.0 · 44 entities</p>
+            <p class="mt-2 muted" style="font-size:.7rem">Canon v0.6.0 · 46 entities</p>
           </div>
           <div class="panel" id="panel-location"></div>
           <div class="panel" id="panel-char"></div>

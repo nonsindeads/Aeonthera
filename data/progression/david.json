@@ -70,6 +70,146 @@
       },
       "statusEffects": ["Post-Selection Dormancy", "System Initializing"],
       "notes": "Erste System-Meldung erschienen: [Initialization complete. Subject stable.] David reagiert ruhig, analytisch. Wartet. System gibt keine weitere Erklärung."
+    },
+    {
+      "chapter": "aeon:microarc.awakening#ch03",
+      "locatedAt": "aeon:location.axiom-facility",
+      "level": 0,
+      "experience": 0,
+      "title": null,
+      "stats": {
+        "health": 100,
+        "maxHealth": 100,
+        "mana": 0,
+        "maxMana": 0,
+        "strength": 5,
+        "agility": 5,
+        "endurance": 6,
+        "intelligence": 6,
+        "perception": 7,
+        "willpower": 6,
+        "charisma": 4
+      },
+      "abilities": [],
+      "skills": [],
+      "inventory": [],
+      "equipment": {
+        "head": null,
+        "chest": null,
+        "hands": null,
+        "legs": null,
+        "feet": null,
+        "weaponMain": null,
+        "weaponOff": null,
+        "accessory": []
+      },
+      "statusEffects": ["System Active"],
+      "notes": "Zellwand öffnet sich ohne Mechanismus. David wartet bevor er ausgeht. System-Meldung: [Proceed.] — dann versiegelt die Wand sich wieder. Kein Weg zurück. David bewegt sich in Richtung Bewegung/Licht."
+    },
+    {
+      "chapter": "aeon:microarc.awakening#ch04",
+      "locatedAt": "aeon:location.axiom-facility",
+      "level": 0,
+      "experience": 0,
+      "title": null,
+      "stats": {
+        "health": 100,
+        "maxHealth": 100,
+        "mana": 0,
+        "maxMana": 0,
+        "strength": 5,
+        "agility": 5,
+        "endurance": 6,
+        "intelligence": 6,
+        "perception": 7,
+        "willpower": 6,
+        "charisma": 4
+      },
+      "abilities": [],
+      "skills": [],
+      "inventory": [],
+      "equipment": {
+        "head": null,
+        "chest": null,
+        "hands": null,
+        "legs": null,
+        "feet": null,
+        "weaponMain": null,
+        "weaponOff": null,
+        "accessory": []
+      },
+      "statusEffects": ["System Active"],
+      "notes": "Erstkontakt mit einer ORION-Person (namenlos) am Kreuzungspunkt. Gegenseitige Verifikation der System-Meldungen. Erste kollektive System-Meldung an beide gleichzeitig: [Assembly point: forward.] — erster Beleg dass das System direkt ins visuelle Feld beider eingreift. David und ORION-Person bewegen sich gemeinsam, aber nicht zusammen."
+    },
+    {
+      "chapter": "aeon:microarc.awakening#ch05",
+      "locatedAt": "aeon:location.axiom-assembly-chamber",
+      "level": 0,
+      "experience": 0,
+      "title": null,
+      "stats": {
+        "health": 100,
+        "maxHealth": 100,
+        "mana": 0,
+        "maxMana": 0,
+        "strength": 5,
+        "agility": 5,
+        "endurance": 6,
+        "intelligence": 6,
+        "perception": 7,
+        "willpower": 6,
+        "charisma": 4
+      },
+      "abilities": [],
+      "skills": [],
+      "inventory": [],
+      "equipment": {
+        "head": null,
+        "chest": null,
+        "hands": null,
+        "legs": null,
+        "feet": null,
+        "weaponMain": null,
+        "weaponOff": null,
+        "accessory": []
+      },
+      "statusEffects": ["System Active"],
+      "notes": "Ankunft in der Assembly Chamber (~30-50 Personen). Erste direkte AXIOM-Nachricht an alle: [One thousand selected. Purpose: Oblivion Protocol. Await assignment.] David bleibt ruhig, analysiert. Kein Handeln — noch keine Grundlage."
+    },
+    {
+      "chapter": "aeon:microarc.awakening#ch06",
+      "locatedAt": "aeon:location.axiom-assembly-chamber",
+      "level": 0,
+      "experience": 0,
+      "title": null,
+      "stats": {
+        "health": 100,
+        "maxHealth": 100,
+        "mana": 0,
+        "maxMana": 0,
+        "strength": 5,
+        "agility": 5,
+        "endurance": 6,
+        "intelligence": 6,
+        "perception": 7,
+        "willpower": 6,
+        "charisma": 4
+      },
+      "abilities": [],
+      "skills": [],
+      "inventory": [],
+      "equipment": {
+        "head": null,
+        "chest": null,
+        "hands": null,
+        "legs": null,
+        "feet": null,
+        "weaponMain": null,
+        "weaponOff": null,
+        "accessory": []
+      },
+      "statusEffects": ["System Active", "AXIOM Tracking"],
+      "notes": "Erste aktive Entscheidung: David hilft einem kollabierten Mann (Atemweg sichern, stabile Seitenlage). AXIOM registriert: [First action recorded. Classification: Preservation.] Privates Symbol kurz sichtbar. Erste persönliche System-Direktive: [Continue?] — David wählt [Yes]. System antwortet: [Acknowledged.] Meilenstein: Beginn des AXIOM-Klassifikations-Systems. Kein Level-Up, keine Fähigkeiten — noch. Das System beobachtet jetzt aktiv."
     }
   ]
 }

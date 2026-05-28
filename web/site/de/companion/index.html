@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Companion · Aeonthera</title>
+  <meta name="description" content="Weltkarte der Aeonthera-Blöcke, Regionen, Siedlungen und Charakterpositionen.">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/base.css?v=20260526-i18n-contrast">
+  <link rel="alternate" hreflang="en" href="/companion/">
+  <link rel="alternate" hreflang="de" href="/de/companion/">
+  <meta name="theme-color" content="#0a0a0f">
+  <link rel="stylesheet" href="/assets/css/companion.css?v=20260526-i18n-contrast">
+<link rel="preload" as="fetch" href="/assets/data/canon.json" crossorigin>
+<link rel="preload" as="fetch" href="/assets/data/countries-110m.json" crossorigin>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js" defer></script>
+<script type="module" src="/assets/js/map.js?v=20260526-map-story-clean"></script>
+</head>
+<body class="body-companion">
+  <nav class="site-nav">
+    <a href="/de/" class="brand" aria-label="Aeonthera home">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <!-- Three-bloc open triangle: ORION (top), MANDATE (bottom-right), DOMINION (bottom-left).
+       Not closed — the world is not in equilibrium. -->
+  <g stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+    <line x1="32" y1="12" x2="52" y2="46"/>
+    <line x1="52" y1="46" x2="12" y2="46"/>
+    <line x1="12" y1="46" x2="32" y2="12"/>
+  </g>
+  <!-- Three bloc nodes -->
+  <circle cx="32" cy="12" r="2.6" fill="currentColor"/>
+  <circle cx="52" cy="46" r="2.6" fill="currentColor"/>
+  <circle cx="12" cy="46" r="2.6" fill="currentColor"/>
+  <!-- Center point: the Chosen / humanity inside the triad -->
+  <circle cx="32" cy="36" r="1.6" fill="currentColor" opacity="0.55"/>
+  <!-- AXIOM: outside arc, top-right, not part of the triad -->
+  <path d="M 56 18 A 9 9 0 0 1 60 27" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+  <circle cx="58" cy="14" r="1.4" fill="currentColor"/>
+</svg>
+
+      <span class="brand-name">AEONTHERA<span class="brand-ver">v0.6.0</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="/de/"           class="">Start</a>
+      <a href="/de/wiki/"      class="">Wiki</a>
+      <a href="/de/reader/"    class="">Lesen</a>
+      <a href="/de/companion/" class="active">Karte</a>
+      <a href="/de/timeline/"  class="">Zeitlinie</a>
+      <a href="/de/about/"     class="">Projekt</a>
+      <span class="lang-switch">
+        <a href="/companion/" class="">EN</a>
+        <span>/</span>
+        <a href="/de/companion/" class="active-lang">DE</a>
+      </span>
+    </div>
+  </nav>
+
+  <main>
+    <div class="companion-shell">
+      <aside class="companion-toolbar">
+        <div class="tb-group">
+          <span class="tb-label">Zeit</span>
+          <button class="tb" data-era="pre">T−X · Vor der Kaskade</button>
+          <button class="tb" data-era="t0">T0 · Kaskade</button>
+          <button class="tb active" data-era="present">T+10-15 · Story</button>
+        </div>
+        <div class="tb-group">
+          <span class="tb-label">Kapitel</span>
+          <select class="tb" id="chapter-select">
+            <option value="">— keines —</option>
+          </select>
+        </div>
+        <div class="tb-group">
+          <span class="tb-label">Anzeige</span>
+          <button class="tb active" data-layer="countries">Grenzen</button>
+          <button class="tb active" data-layer="regions">Story-Gebiete</button>
+          <button class="tb" data-layer="regionDetails">Details</button>
+          <button class="tb active" data-layer="places">Orte</button>
+          <button class="tb active" data-layer="chars">Charaktere</button>
+          <button class="tb" data-layer="countryNames">Länder</button>
+        </div>
+      </aside>
+
+      <div class="companion-main">
+        <div class="companion-map">
+          <svg id="world-svg" viewBox="0 0 900 470" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <pattern id="hatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="6" stroke="#3a2a10" stroke-width="1.5"/>
+              </pattern>
+            </defs>
+            <g id="g-viewport">
+              <g id="g-graticule"></g>
+              <g id="g-countries"></g>
+              <g id="g-country-names"></g>
+              <g id="g-regions"></g>
+              <g id="g-places"></g>
+              <g id="g-chars"></g>
+            </g>
+          </svg>
+          <div class="map-zoom-controls">
+            <button class="map-zoom-btn" id="zoom-in" title="Vergrößern">+</button>
+            <button class="map-zoom-btn" id="zoom-out" title="Verkleinern">−</button>
+            <button class="map-zoom-btn" id="zoom-reset" title="Ansicht zurücksetzen">⌂</button>
+          </div>
+          <div class="map-legend">
+            <div class="leg-row"><span class="dot" style="background:#2a4d8f"></span>ORION</div>
+            <div class="leg-row"><span class="dot" style="background:#b5352a"></span>MANDATE</div>
+            <div class="leg-row"><span class="dot" style="background:#8b2020"></span>DOMINION</div>
+            <div class="leg-row"><span class="dot dot-hatch"></span>Greyzone-Kern</div>
+            <div class="leg-row"><span class="dot dot-ring"></span>Ort / Regionsmarker</div>
+            <div class="leg-row"><span class="diamond"></span>Charaktere</div>
+          </div>
+        </div>
+
+        <aside class="companion-sidebar">
+          <div class="panel active" id="panel-default">
+            <div class="panel-title">Info</div>
+            <p>Klicke auf ein Land, eine Region, einen Ort oder einen Charakter, um Details zu sehen.</p>
+            <p class="mt-1">Nutze die Kapitelauswahl, um Positionen im Verlauf der Story zu verfolgen. Die Grenzen zeigen die politische Karte bei T+10-15 mit farbiger Blockzuordnung.</p>
+            <p class="mt-2 muted" style="font-size:.7rem">Canon v0.6.0 · 46 entities</p>
+          </div>
+          <div class="panel" id="panel-location"></div>
+          <div class="panel" id="panel-char"></div>
+        </aside>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      Aeonthera Kanon · v0.6.0 · bootstrap
+       · Aktualisiert 2026-05-26
+    </div>
+    <div class="right">
+      <a href="/de/about/">Projekt</a> ·
+      <a href="https://github.com/" rel="noopener">Quelle</a>
+    </div>
+  </footer>
+</body>
+</html>

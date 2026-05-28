@@ -85,6 +85,9 @@
           "chosenBy": {
             "type": "string"
           },
+          "spouse": {
+            "type": "string"
+          },
           "firstRevealedIn": {
             "type": "string"
           },

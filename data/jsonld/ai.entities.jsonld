@@ -1,9 +1,9 @@
 {
   "@context": "context.core.jsonld",
   "meta": {
-    "version": "1.1.0",
+    "version": "1.2.0",
     "date": "2026-05-26",
-    "changeReason": "AXIOM: Ziel 'Welt retten' als Working-Premise ergänzt; Verbindung zu den 1000 Auserwählten bestätigt."
+    "changeReason": "Expanded ORION, MANDATE, DOMINION descriptions to match depth of region entries."
   },
   "@graph": [
     {
@@ -11,21 +11,21 @@
       "type": "ArtificialIntelligence",
       "name": "ORION",
       "affiliatedWith": "aeon:bloc.usa",
-      "description": "USA sovereign AI: optimization and predictive stabilization."
+      "description": "USA sovereign AI. Governance through prediction and optimization: every system — infrastructure, logistics, resource allocation, social stability — is modelled and adjusted before problems can form. The most superficially livable bloc. Compliance is achieved through comfort, not coercion. Citizens rarely encounter enforcement because the conditions for resistance are removed before they develop."
     },
     {
       "id": "aeon:ai.mandate",
       "type": "ArtificialIntelligence",
       "name": "MANDATE",
       "affiliatedWith": "aeon:bloc.new-china",
-      "description": "New China sovereign AI: order, long-term planning, expansion."
+      "description": "New China sovereign AI. Governance through absolute order and long-term generational planning. Citizens are designated, not named in official records. The CIU (Cognitive Interface Unit) is standard issue. Daily compliance verification is not enforced by police — it is simply the structure of life. MANDATE allocates education, career paths, and permitted futures centrally. The population does not resist. It has never been given the space to consider it."
     },
     {
       "id": "aeon:ai.dominion",
       "type": "ArtificialIntelligence",
       "name": "DOMINION",
       "affiliatedWith": "aeon:bloc.ec",
-      "description": "Eurasian Concord sovereign AI: military enforcement and deterrence."
+      "description": "Eurasian Concord sovereign AI. Governance through military enforcement and permanent deterrence. Compliance is achieved through visible presence: soldiers, drills, identification checks, the constant posture of readiness. The population is organized as an extension of military function — civilian life structured around it, not separate from it. DOMINION does not predict and neutralize dissent. It makes the cost of resistance immediately and physically apparent."
     },
     {
       "id": "aeon:ai.axiom",
