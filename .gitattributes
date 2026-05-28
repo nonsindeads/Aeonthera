@@ -1,0 +1,5 @@
+# Tell GitHub Linguist to ignore generated and vendored files
+# so the repo is classified by its actual source code (JS + JSON-LD).
+
+web/site/**          linguist-generated=true
+web/build/vendor/**  linguist-vendored=true
