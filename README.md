@@ -1,55 +1,69 @@
 # Aeonthera
 
-Post-Cyberpunk Progression Sci-Fi. AXIOM wählt 1000 Menschen aus — Methode und Ziel offen.
+Post-Cyberpunk Progression Sci-Fi. AXIOM selects 1,000 humans — method and purpose unknown.
 
-**Live:** [bookbeta.budgetlove.de](https://bookbeta.budgetlove.de) — Companion-Site mit interaktiver Weltkarte, Wiki und Reader.
+**Live:** [bookbeta.budgetlove.de](https://bookbeta.budgetlove.de) — companion site with interactive world map, wiki, and reader.
 
 ---
 
-## Dieses Repository
+## This Repository
 
-Dieses Repo enthält den **öffentlichen Kanon** — die kanonischen Weltdaten, die Companion-Website und den Viewer. Story-Texte und Kapitelentwürfe sind nicht enthalten.
+This repo contains the **public canon** — the canonical world data, the companion website, and the viewer. Story texts and chapter drafts are not included.
 
 ```
-data/        Canon als JSON-LD (Entitäten, Orte, Charaktere, Ereignisse, Schema)
-web/         Companion-Site (Reader, Wiki, Karte, Timeline) — statisch generiert
-viewer/      Read-only Visualisierung der Kanon-Daten
+data/        Canon as JSON-LD (entities, locations, characters, events, schema)
+web/         Companion site (Reader, Wiki, Map, Timeline) — statically generated
+viewer/      Read-only visualization of canon data
 ```
 
-## Weltüberblick
+## World Overview
 
-**Setting:** Nahe Zukunft. Drei KI-Supermächte kontrollieren die Welt:
-- **ORION** (USA-Bloc)
+**Setting:** Near future. Three AI superpowers control the world:
+- **ORION** (USA Bloc)
 - **MANDATE** (New China)
 - **DOMINION** (Eurasian Concord)
 
-Dazwischen: die **Grauzone** — Territorium ohne Bloc-Zugehörigkeit.
+Between them: the **Grauzone** — territory without bloc affiliation.
 
-**Protagonist:** David, ehemals Deutschland, einer der Tausend Auserwählten.
+**Protagonist:** David, formerly Germany, one of the Thousand Chosen.
 
-**Weltbau-POVs:** Mei Ling (New China) · Sergei Ivanovich (Eurasian Concord)
+**Worldbuilding POVs:** Mei Ling (New China) · Sergei Ivanovich (Eurasian Concord)
 
-## Kanon-Prinzipien
+## Canon Principles
 
-- **Single Source of Truth:** Alle Fakten leben ausschließlich in `data/` als JSON-LD.
-- **ID-first:** Jede Entität hat eine stabile ID (`aeon:<typ>.<slug>`).
-- Keine Inline-Fakten in Web-Code oder Story-Texten.
-- Kanon-Änderungen werden versioniert und im Changelog protokolliert.
+- **Single Source of Truth:** All facts live exclusively in `data/` as JSON-LD.
+- **ID-first:** Every entity has a stable ID (`aeon:<type>.<slug>`).
+- No inline facts in web code or story texts.
+- Canon changes are versioned and recorded in the changelog.
 
-## Kanon nutzen
+## Using the Canon
 
 ```bash
-# Alle Entitäten als JSON-LD
+# Browse all entities as JSON-LD
 cat data/jsonld/world.places.jsonld
 
-# Companion-Site lokal bauen
+# Build the companion site locally
 cd web && npm install && npm run build && npm run serve
 ```
 
-## Lizenz
+## Contribute & Write Your Own Stories
 
-**Canon + Viewer** (`data/`, `viewer/`): [CC BY-NC-SA 4.0](LICENSE) — teilen und adaptieren erlaubt, nicht kommerziell, Share Alike.
+Aeonthera is an open world — and it thrives when people push it further.
 
-**Web-Code** (`web/`): [MIT](web/LICENSE)
+You are explicitly invited to:
 
-Story-Texte und unveröffentlichte Kapitel sind nicht Teil dieses Repositories.
+- **Write your own stories** set in this world — different characters, different blocs, different perspectives on the same events.
+- **Expand the canon** — new locations, factions, technologies, or events via pull request.
+- **Fork the companion site** and adapt it for your own worldbuilding project.
+
+If you want something to become canon: open a PR against `data/` with a short note on why it fits the world. Decisions are based on story consistency, not on who submits.
+
+Everything you create based on this canon falls under CC BY-NC-SA — keeping the world open and preventing anyone from locking it down.
+
+## License
+
+**Canon + Viewer** (`data/`, `viewer/`): [CC BY-NC-SA 4.0](LICENSE) — share and adapt freely, non-commercial, share alike.
+
+**Web code** (`web/`): [MIT](web/LICENSE)
+
+Story texts and unpublished chapters are not part of this repository.
